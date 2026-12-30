@@ -122,7 +122,7 @@
                         <span>Round 23 — الحجز مفتوح | العرض والأماكن لفترة محدودة</span>
                     </div>
 
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.3] mb-4">
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.45] sm:leading-[1.45] lg:leading-[1.45] mb-4">
                         كورس متكامل في
                         <span class="text-gold block mt-1">الشحن الدولي واللوجستيات</span>
                         والتخليص الجمركي
@@ -162,9 +162,12 @@
                         </a>
                     </div>
 
-                    <!-- Hero Container Port Image (directly below primary CTA) -->
-                    <div class="mt-6">
-                        <img src="hero-port.jpg" alt="ميناء بحري وسفينة شحن محملة بالحاويات" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full max-w-4xl mx-auto rounded-2xl shadow-2xl border-2 border-white/10 mt-6 object-cover">
+                </div>
+
+                <!-- Left Column: Port Image -->
+                <div class="lg:col-span-5">
+                    <div>
+                        <img src="hero-port.jpg" alt="ميناء بحري وسفينة شحن محملة بالحاويات" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full max-w-4xl mx-auto rounded-2xl shadow-2xl border-2 border-white/10 object-cover">
                         <div style="display:none;" class="w-full max-w-4xl mx-auto rounded-2xl shadow-2xl border-2 border-white/10 mt-6 bg-navyLight/60 p-8 sm:p-10 flex-col items-center justify-center text-center">
                             <div class="w-16 h-16 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center mb-3">
                                 <i class="fa-solid fa-ship text-gold text-3xl"></i>
@@ -782,7 +785,8 @@
                     </div>
                     <div>
                         <label for="phone" class="block text-sm font-bold mb-1.5">رقم الموبايل <span class="text-gold">*</span></label>
-                        <input type="tel" id="phone" required pattern="^01[0-9]{9}$" placeholder="01xxxxxxxxx" dir="ltr" class="w-full bg-white text-navy text-right rounded-xl px-4 py-3 text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-gold">
+                        <input type="tel" id="phone" required pattern="(01[0-9]{9}|(\+|00)[1-9][0-9]{7,14})" title="رقم مصري يبدأ بـ 01، أو رقم دولي بكود الدولة" aria-describedby="phoneHint" placeholder="01xxxxxxxxx" dir="ltr" class="w-full bg-white text-navy text-right rounded-xl px-4 py-3 text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-gold">
+                        <p id="phoneHint" class="text-xs text-gray-200 mt-1.5">من بره مصر؟ اكتب الرقم بكود الدولة، مثال: <span dir="ltr">+966xxxxxxxxx</span></p>
                     </div>
                 </div>
 
@@ -953,6 +957,12 @@
         const whatsappConfirmLink = document.getElementById('whatsappConfirmLink');
         const closeModalBtn = document.getElementById('closeModalBtn');
 
+        // توحيد كتابة الرقم: أرقام عربية ومسافات وشرط
+        document.getElementById('phone').addEventListener('input', function () {
+            const clean = this.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s()-]/g, '');
+            if (clean !== this.value) this.value = clean;
+        });
+
         bookingForm.addEventListener('submit', function (e) {
             e.preventDefault();
             formError.classList.add('hidden');
@@ -964,8 +974,8 @@
             const governorate = document.getElementById('governorate').value;
             const notes = document.getElementById('notes').value.trim();
 
-            if (!fullName || !/^01[0-9]{9}$/.test(phone) || !governorate) {
-                formError.textContent = 'يرجى التأكد من إدخال الاسم ورقم موبايل صحيح (11 رقم يبدأ بـ 01) واختيار المحافظة.';
+            if (!fullName || !/^(01[0-9]{9}|(\+|00)[1-9][0-9]{7,14})$/.test(phone) || !governorate) {
+                formError.textContent = 'يرجى التأكد من إدخال الاسم ورقم موبايل صحيح (11 رقم يبدأ بـ 01، أو رقم دولي بكود الدولة) واختيار المحافظة.';
                 formError.classList.remove('hidden');
                 return;
             }
