@@ -20,7 +20,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preload" href="assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/site.css?v=5">
+    <link rel="stylesheet" href="assets/site.css?v=6">
 
     
 
@@ -28,6 +28,9 @@
         html {
             scroll-behavior: smooth;
             font-family: 'Cairo', sans-serif;
+        }
+        @media (max-width: 767px) {
+            html { scroll-padding-top: 60px; }
         }
         /* Smooth FAQ Accordion Transition */
         .accordion-content {
@@ -78,7 +81,7 @@
             </a>
 
             <!-- Quick Nav Links -->
-            <nav class="hidden md:flex items-center gap-4 lg:gap-6 text-sm whitespace-nowrap font-bold text-navy/80">
+            <nav aria-label="أقسام الصفحة" class="hidden md:flex items-center gap-4 lg:gap-6 text-sm whitespace-nowrap font-bold text-navy/80">
                 <a href="#curriculum" class="hover:text-gold transition-colors">المحاور</a>
                 <a href="#advantages" class="hover:text-gold transition-colors">المزايا</a>
                 <a href="#testimonials" class="hover:text-gold transition-colors">آراء المتدربين</a>
@@ -93,6 +96,16 @@
                 <i class="fa-solid fa-arrow-left text-xs"></i>
             </a>
         </div>
+
+        <!-- Mobile Nav Links -->
+        <nav aria-label="أقسام الصفحة" class="md:hidden flex overflow-x-auto border-t border-gray-200 px-2 text-sm font-bold text-navy whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <a href="#curriculum" class="shrink-0 h-11 px-3 flex items-center active:text-gold">المحاور</a>
+            <a href="#advantages" class="shrink-0 h-11 px-3 flex items-center active:text-gold">المزايا</a>
+            <a href="#testimonials" class="shrink-0 h-11 px-3 flex items-center active:text-gold">آراء المتدربين</a>
+            <a href="#instructor" class="shrink-0 h-11 px-3 flex items-center active:text-gold">عن المحاضر</a>
+            <a href="#schedules" class="shrink-0 h-11 px-3 flex items-center active:text-gold">المواعيد</a>
+            <a href="#faq" class="shrink-0 h-11 px-3 flex items-center active:text-gold">الأسئلة</a>
+        </nav>
     </header>
 
     <!-- 2. Hero Section -->
