@@ -19,38 +19,10 @@
     <meta property="og:image:alt" content="كورس الشحن الدولي واللوجستيات والتخليص الجمركي، Round 23">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preload" href="assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/site.css?v=1">
 
-    <!-- Google Fonts: Cairo -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- FontAwesome 6 Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        cairo: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: '#0B2545',
-                        navyDark: '#07192F',
-                        navyLight: '#133863',
-                        gold: '#FBC02D',
-                        goldHover: '#E5AA1A',
-                        slateLight: '#EEF4F8',
-                        whatsapp: '#25D366',
-                        whatsappHover: '#1EBE5D',
-                    }
-                }
-            }
-        }
-    </script>
+    
 
     <style>
         html {
@@ -177,12 +149,23 @@
                         </a>
                     </div>
 
+
+                    <!-- Countdown -->
+                    <div id="countdown" class="mt-6 max-w-lg mx-auto lg:mx-0" hidden>
+                        <p id="countdownLabel" class="text-sm font-bold text-gray-200 mb-2"></p>
+                        <div id="countdownNums" role="timer" class="grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-white/10 rounded-xl py-2"><strong data-u="d" class="block text-2xl font-black text-gold tabular-nums">0</strong><span class="text-xs">يوم</span></div>
+                            <div class="bg-white/10 rounded-xl py-2"><strong data-u="h" class="block text-2xl font-black text-gold tabular-nums">0</strong><span class="text-xs">ساعة</span></div>
+                            <div class="bg-white/10 rounded-xl py-2"><strong data-u="m" class="block text-2xl font-black text-gold tabular-nums">0</strong><span class="text-xs">دقيقة</span></div>
+                            <div class="bg-white/10 rounded-xl py-2"><strong data-u="s" class="block text-2xl font-black text-gold tabular-nums">0</strong><span class="text-xs">ثانية</span></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Left Column: Port Image -->
                 <div class="lg:col-span-5">
                     <div>
-                        <img src="hero-port.jpg" alt="ميناء بحري وسفينة شحن محملة بالحاويات" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full max-w-4xl mx-auto rounded-2xl shadow-2xl border-2 border-white/10 object-cover">
+                        <img src="assets/hero-1000.webp" srcset="assets/hero-640.webp 640w, assets/hero-1000.webp 1000w" sizes="(min-width: 1024px) 440px, 92vw" width="1344" height="756" fetchpriority="high" alt="ميناء بحري وسفينة شحن محملة بالحاويات" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full max-w-4xl mx-auto rounded-2xl shadow-2xl border-2 border-white/10 object-cover h-auto">
                         <div style="display:none;" class="w-full max-w-4xl mx-auto rounded-2xl shadow-2xl border-2 border-white/10 mt-6 bg-navyLight/60 p-8 sm:p-10 flex-col items-center justify-center text-center">
                             <div class="w-16 h-16 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center mb-3">
                                 <i class="fa-solid fa-ship text-gold text-3xl"></i>
@@ -226,6 +209,27 @@
                 </div>
                 <div class="font-black text-navy text-base sm:text-lg">أونلاين وأوفلاين</div>
                 <div class="text-xs text-gray-500 font-semibold mt-0.5">الإسكندرية أو عبر Zoom</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audience Section -->
+    <section id="audience" class="pt-16 sm:pt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 class="text-2xl sm:text-4xl font-black text-navy mb-8 text-center">الكورس ده لمين؟</h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="border-t-4 border-gold bg-white rounded-b-2xl p-5 sm:p-6">
+                    <h3 class="font-black text-navy text-lg mb-1.5">خريج جديد</h3>
+                    <p class="text-gray-700 text-sm sm:text-base leading-relaxed">عايز تدخل مجال الشحن واللوجستيات، وتبدأ من الأساسيات قبل ما تقدّم على شغل.</p>
+                </div>
+                <div class="border-t-4 border-gold bg-white rounded-b-2xl p-5 sm:p-6">
+                    <h3 class="font-black text-navy text-lg mb-1.5">موظف شحن أو لوجستيات</h3>
+                    <p class="text-gray-700 text-sm sm:text-base leading-relaxed">شغال في المجال، وعايز تفهم الدورة كاملة من المستندات لحد الإفراج الجمركي.</p>
+                </div>
+                <div class="border-t-4 border-gold bg-white rounded-b-2xl p-5 sm:p-6">
+                    <h3 class="font-black text-navy text-lg mb-1.5">مستورد أو مصدّر</h3>
+                    <p class="text-gray-700 text-sm sm:text-base leading-relaxed">عايز تفهم المستندات والتكاليف وإجراءات الجمارك، وتتابع شحناتك وإنت فاهم الخطوات.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -359,7 +363,7 @@
                     <!-- Circular Portrait Image with Graceful Fallback -->
                     <div class="shrink-0 relative">
                         <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-br from-gold to-amber-500 shadow-2xl">
-                            <img src="profile.jpg" alt="د. محمد مصطفى البرنس" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full rounded-full object-cover">
+                            <img src="profile.jpg" loading="lazy" alt="د. محمد مصطفى البرنس" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full rounded-full object-cover">
                             <div style="display:none;" class="w-full h-full rounded-full bg-navyDark flex-col items-center justify-center text-gold">
                                 <i class="fa-solid fa-user-tie text-5xl sm:text-6xl mb-1"></i>
                                 <span class="text-xs font-black tracking-wider text-white">د. م. البرنس</span>
@@ -607,31 +611,31 @@
             </div>
             <div class="flex sm:flex-wrap sm:justify-center gap-4 mb-8 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-3" role="group" aria-label="صور آراء المتدربين" tabindex="0">
                 <button type="button" class="review-open shrink-0 snap-center w-[88%] sm:w-[300px] rounded-2xl overflow-hidden border border-gray-200" aria-label="تكبير رأي المتدرب 1">
-                    <img src="review-1.jpg" width="1024" height="1280" loading="lazy" alt="رأي متدرب: دكتور محمد محترم وطريقة شرحه ممتعة وسهلة، وأكتر كورس استمتعت واستفدت منه" class="w-full h-auto block">
+                    <img src="assets/review-1.webp" srcset="assets/review-1-640.webp 640w, assets/review-1.webp 1024w" sizes="(min-width: 640px) 300px, 88vw" width="1024" height="1280" loading="lazy" alt="رأي متدرب: دكتور محمد محترم وطريقة شرحه ممتعة وسهلة، وأكتر كورس استمتعت واستفدت منه" class="w-full h-auto block">
                 </button>
                 <button type="button" class="review-open shrink-0 snap-center w-[88%] sm:w-[300px] rounded-2xl overflow-hidden border border-gray-200" aria-label="تكبير رأي المتدرب 2">
-                    <img src="review-2.jpg" width="1024" height="1280" loading="lazy" alt="رأي متدرب: شكراً مستر محمد على مجهودك، بتشرح من قلبك واستفدت كتير من حضرتك" class="w-full h-auto block">
+                    <img src="assets/review-2.webp" srcset="assets/review-2-640.webp 640w, assets/review-2.webp 1024w" sizes="(min-width: 640px) 300px, 88vw" width="1024" height="1280" loading="lazy" alt="رأي متدرب: شكراً مستر محمد على مجهودك، بتشرح من قلبك واستفدت كتير من حضرتك" class="w-full h-auto block">
                 </button>
                 <button type="button" class="review-open shrink-0 snap-center w-[88%] sm:w-[300px] rounded-2xl overflow-hidden border border-gray-200" aria-label="تكبير رأي المتدرب 3">
-                    <img src="review-3.jpg" width="1024" height="1280" loading="lazy" alt="رأي متدرب: من أشطر الناس في مجاله، قدم لينا كورس ممتاز واستفدنا من خبرته" class="w-full h-auto block">
+                    <img src="assets/review-3.webp" srcset="assets/review-3-640.webp 640w, assets/review-3.webp 1024w" sizes="(min-width: 640px) 300px, 88vw" width="1024" height="1280" loading="lazy" alt="رأي متدرب: من أشطر الناس في مجاله، قدم لينا كورس ممتاز واستفدنا من خبرته" class="w-full h-auto block">
                 </button>
                 <button type="button" class="review-open shrink-0 snap-center w-[88%] sm:w-[300px] rounded-2xl overflow-hidden border border-gray-200" aria-label="تكبير رأي المتدرب 4">
-                    <img src="review-4.jpg" width="1024" height="1280" loading="lazy" alt="رأي متدرب: ألف شكر وتقدير لحضرتك لأنك المعلم المخلص الحريص على مصلحة طالب العلم" class="w-full h-auto block">
+                    <img src="assets/review-4.webp" srcset="assets/review-4-640.webp 640w, assets/review-4.webp 1024w" sizes="(min-width: 640px) 300px, 88vw" width="1024" height="1280" loading="lazy" alt="رأي متدرب: ألف شكر وتقدير لحضرتك لأنك المعلم المخلص الحريص على مصلحة طالب العلم" class="w-full h-auto block">
                 </button>
                 <button type="button" class="review-open shrink-0 snap-center w-[88%] sm:w-[300px] rounded-2xl overflow-hidden border border-gray-200" aria-label="تكبير رأي المتدرب 5">
-                    <img src="review-5.jpg" width="1024" height="1280" loading="lazy" alt="رأي متدرب: أنا حقيقي جيت عشانكم، وإحنا محظوظين بيكم" class="w-full h-auto block">
+                    <img src="assets/review-5.webp" srcset="assets/review-5-640.webp 640w, assets/review-5.webp 1024w" sizes="(min-width: 640px) 300px, 88vw" width="1024" height="1280" loading="lazy" alt="رأي متدرب: أنا حقيقي جيت عشانكم، وإحنا محظوظين بيكم" class="w-full h-auto block">
                 </button>
             </div>
             <div class="grid md:grid-cols-2 gap-4">
-                <img src="graduates-1.jpg" width="800" height="548" loading="lazy" alt="د. محمد مصطفى البرنس مع مجموعة متدربين بشهادات الكورس" class="w-full h-auto rounded-2xl">
-                <img src="graduates-2.jpg" width="800" height="548" loading="lazy" alt="متدربون مع د. محمد مصطفى البرنس بعد استلام شهادات الكورس" class="w-full h-auto rounded-2xl">
+                <img src="assets/graduates-1.webp" width="800" height="548" loading="lazy" alt="د. محمد مصطفى البرنس مع مجموعة متدربين بشهادات الكورس" class="w-full h-auto rounded-2xl">
+                <img src="assets/graduates-2.webp" width="800" height="548" loading="lazy" alt="متدربون مع د. محمد مصطفى البرنس بعد استلام شهادات الكورس" class="w-full h-auto rounded-2xl">
             </div>
         </div>
     </section>
 
     <dialog id="reviewDialog" aria-label="صورة رأي المتدرب" class="bg-white rounded-2xl p-3 w-[calc(100vw-24px)] max-w-2xl">
         <button type="button" id="reviewClose" class="bg-navy text-white font-bold px-5 py-2.5 rounded-xl mb-3">إغلاق</button>
-        <div class="overflow-auto" style="max-height:calc(100dvh - 110px)"><img id="reviewLarge" src="review-1.jpg" alt="" style="width:100%;min-width:460px;max-width:none"></div>
+        <div class="overflow-auto" style="max-height:calc(100dvh - 110px)"><img id="reviewLarge" alt="" style="width:100%;min-width:460px;max-width:none"></div>
     </dialog>
 
     <!-- 6. Schedules Section -->
@@ -658,7 +662,7 @@
                             <span class="text-xs font-extrabold text-red-600">أماكن محدودة</span>
                         </div>
                         <h3 class="text-2xl font-black text-navy mb-1">بالإسكندرية - محطة الرمل</h3>
-                        <p class="text-sm text-gray-500 font-medium mb-5">46 شارع سعد زغلول، بجانب ديليس، أعلى نادي البحارة الدولي<br>حضور مباشر وتفاعل عملي داخل القاعة</p>
+                        <p class="text-sm text-gray-500 font-medium mb-5">46 شارع سعد زغلول، بجانب ديليس، أعلى نادي البحارة الدولي<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Delices%2C%2046%20Saad%20Zaghloul%20Street%2C%20Raml%20Station%2C%20Alexandria%2C%20Egypt" target="_blank" rel="noopener noreferrer" class="inline-block py-2 font-bold text-navy underline underline-offset-4">افتح المكان على الخريطة</a><br>حضور مباشر وتفاعل عملي داخل القاعة</p>
 
                         <div class="space-y-3 bg-slateLight rounded-2xl p-4 border border-gray-200 mb-6">
                             <div class="flex items-center gap-3 text-sm sm:text-base">
@@ -818,6 +822,32 @@
                     <div class="accordion-content">
                         <div class="px-5 pb-4 text-gray-700 text-sm leading-relaxed border-t border-gray-200/70 pt-3">
                             نعم، شهادة معتمدة من Logistics HUB Academy بعد إتمام الكورس.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 7 -->
+                <div class="accordion-item bg-slateLight rounded-2xl border border-gray-200 overflow-hidden">
+                    <button type="button" class="w-full px-5 py-4 flex items-center justify-between gap-3 text-right font-extrabold text-navy text-sm sm:text-base focus:outline-none">
+                        <span>أدفع إزاي؟</span>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-gold text-sm"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-5 pb-4 text-gray-700 text-sm leading-relaxed border-t border-gray-200/70 pt-3">
+                            على إنستاباي <span dir="ltr">01111955687</span>، أو المحفظة الإلكترونية <span dir="ltr">01551783209</span>. الاتنين باسم <span dir="ltr">Mohamed Mostafa Mohamed</span>. بعد التحويل، ابعت صورته على واتساب <span dir="ltr">01061552522</span>.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 8 -->
+                <div class="accordion-item bg-slateLight rounded-2xl border border-gray-200 overflow-hidden">
+                    <button type="button" class="w-full px-5 py-4 flex items-center justify-between gap-3 text-right font-extrabold text-navy text-sm sm:text-base focus:outline-none">
+                        <span>لو فاتتني محاضرة؟</span>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-gold text-sm"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="px-5 pb-4 text-gray-700 text-sm leading-relaxed border-t border-gray-200/70 pt-3">
+                            الأونلاين معاه تسجيلات للمحاضرات، فتقدر تشوف اللي فاتك. لو إنت أوفلاين، كلم الفريق على واتساب عشان يساعدك تعوض المحاضرة.
                         </div>
                     </div>
                 </div>
@@ -1082,6 +1112,23 @@
             });
         });
 
+        // Countdown to round start (Cairo time)
+        (function () {
+            const box = document.getElementById('countdown'), nums = document.getElementById('countdownNums'), label = document.getElementById('countdownLabel');
+            const starts = [[Date.parse('2027-01-08T18:00:00+02:00'), 'فاضل على بداية Round 23 أونلاين، الجمعة 8 يناير 6 مساءً'], [Date.parse('2027-01-09T18:00:00+02:00'), 'الأونلاين بدأ. فاضل على بداية الأوفلاين، السبت 9 يناير 6 مساءً']];
+            const set = (el, v) => { if (el.textContent !== String(v)) el.textContent = v; };
+            let timer;
+            function tick() {
+                const now = Date.now(), next = starts.find(x => x[0] > now);
+                box.hidden = false;
+                if (!next) { nums.hidden = true; nums.style.display = 'none'; set(label, 'Round 23 بدأ. كلمنا على واتساب لو عايز تعرف المتاح.'); clearInterval(timer); return; }
+                set(label, next[1]);
+                const t = Math.floor((next[0] - now) / 1000), v = { d: Math.floor(t / 86400), h: Math.floor(t / 3600) % 24, m: Math.floor(t / 60) % 60, s: t % 60 };
+                nums.querySelectorAll('[data-u]').forEach(e => set(e, v[e.dataset.u]));
+            }
+            timer = setInterval(tick, 1000); tick();
+        })();
+
         // Trainee review images
         const reviewDialog = document.getElementById('reviewDialog');
         document.querySelectorAll('.review-open').forEach(btn => btn.addEventListener('click', () => {
@@ -1172,6 +1219,6 @@
             }
         });
     </script>
-<script src="assistant.js?v=2" defer></script>
+<script src="assistant.js?v=3" defer></script>
 </body>
 </html>
