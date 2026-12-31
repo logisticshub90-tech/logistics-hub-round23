@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://logisticshub90-tech.github.io/logistics-hub-round23/sitemap.xml
