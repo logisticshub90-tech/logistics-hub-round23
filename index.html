@@ -1040,24 +1040,67 @@
                     <p class="text-gray-700 text-sm leading-relaxed">لو الكورس مناسب ليك، ادفع الباقي 1,300 جنيه بعد المحاضرة الأولى مباشرة.</p>
                 </li>
             </ol>
-            <h3 class="text-lg sm:text-xl font-black text-navy mb-3">طرق الدفع</h3>
-            <div class="grid md:grid-cols-2 gap-4 mb-8">
-                <div class="bg-white rounded-2xl border border-gray-200 p-5">
-                    <div class="font-black text-navy text-base">إنستاباي</div>
-                    <div class="flex items-center justify-between gap-3 my-2">
-                        <span dir="ltr" class="font-black text-navy text-xl select-all">01111955687</span>
-                        <button type="button" data-copy="01111955687" aria-label="نسخ رقم إنستاباي" class="copy-number bg-navy text-white font-bold text-sm px-4 py-2.5 rounded-xl">نسخ الرقم</button>
+                        <h3 class="text-lg sm:text-xl font-black text-navy mb-3">طرق الدفع</h3>
+            <!-- Deposit block: pick a method, number and amount ready, one tap to dial or copy -->
+            <div id="deposit" class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 mb-8 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <div class="font-black text-navy text-lg sm:text-xl">حوّل العربون في خطوة واحدة</div>
+                        <p class="text-gray-600 text-sm mt-1">اختار الطريقة، والرقم والمبلغ والخطوات جاهزين. العربون <strong class="text-navy font-black">200 جنيه</strong> بس.</p>
                     </div>
-                    <div class="text-gray-700 text-sm">باسم <span dir="ltr" class="font-bold">Mohamed Mostafa Mohamed</span></div>
+                    <span class="bg-gold text-navy font-black text-sm px-4 py-2 rounded-xl shrink-0">العربون 200 جنيه</span>
                 </div>
-                <div class="bg-white rounded-2xl border border-gray-200 p-5">
-                    <div class="font-black text-navy text-base">محفظة إلكترونية</div>
-                    <div class="flex items-center justify-between gap-3 my-2">
-                        <span dir="ltr" class="font-black text-navy text-xl select-all">01551783209</span>
-                        <button type="button" data-copy="01551783209" aria-label="نسخ رقم محفظة إلكترونية" class="copy-number bg-navy text-white font-bold text-sm px-4 py-2.5 rounded-xl">نسخ الرقم</button>
+
+                <div class="grid grid-cols-2 gap-2 mb-4" role="tablist" aria-label="طريقة الدفع">
+                    <button type="button" role="tab" id="tabInstapay" aria-selected="true" aria-controls="panelInstapay" data-deposit-tab="instapay" class="deposit-tab bg-navy text-white font-extrabold text-sm sm:text-base py-3 px-4 rounded-xl border border-navy transition-all">إنستاباي</button>
+                    <button type="button" role="tab" id="tabVodafone" aria-selected="false" aria-controls="panelVodafone" data-deposit-tab="vodafone" class="deposit-tab bg-white text-navy font-extrabold text-sm sm:text-base py-3 px-4 rounded-xl border border-gray-200 transition-all">فودافون كاش</button>
+                </div>
+
+                <div id="panelInstapay" role="tabpanel" aria-labelledby="tabInstapay">
+                    <div class="bg-slateLight rounded-xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-bold text-gray-600 mb-1">رقم إنستاباي</div>
+                            <div dir="ltr" class="font-black text-navy text-xl sm:text-2xl select-all">01111955687</div>
+                            <div class="text-xs text-gray-600 mt-1">باسم <span dir="ltr" class="font-bold">Mohamed Mostafa Mohamed</span></div>
+                        </div>
+                        <button type="button" data-copy="01111955687" data-method="instapay" aria-label="نسخ رقم إنستاباي" class="copy-number bg-navy text-white font-bold text-sm px-4 py-3 rounded-xl shrink-0">نسخ الرقم</button>
                     </div>
-                    <div class="text-gray-700 text-sm">باسم <span dir="ltr" class="font-bold">Mohamed Mostafa Mohamed</span></div>
+                    <ol class="space-y-2 mb-4">
+                        <li class="flex items-start gap-3 text-sm text-gray-700 leading-relaxed"><span class="bg-navy text-white font-black text-xs rounded-full w-6 h-6 flex items-center justify-center shrink-0">1</span><span>افتح تطبيق إنستاباي واختار <strong class="text-navy">إرسال أموال (Send Money)</strong>.</span></li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 leading-relaxed"><span class="bg-navy text-white font-black text-xs rounded-full w-6 h-6 flex items-center justify-center shrink-0">2</span><span>اختار <strong class="text-navy">رقم موبايل</strong>، والصق الرقم اللي نسخته، واكتب المبلغ <strong class="text-navy">200</strong>.</span></li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 leading-relaxed"><span class="bg-navy text-white font-black text-xs rounded-full w-6 h-6 flex items-center justify-center shrink-0">3</span><span>اتأكد إن الاسم اللي ظاهر هو <span dir="ltr" class="font-bold">Mohamed Mostafa Mohamed</span>، وبعدين أكّد بالرقم السري بتاع إنستاباي (IPN PIN).</span></li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 leading-relaxed"><span class="bg-navy text-white font-black text-xs rounded-full w-6 h-6 flex items-center justify-center shrink-0">4</span><span>ابعت صورة التحويل على واتساب من الزر اللي تحت، وهنأكد حجزك.</span></li>
+                    </ol>
+                    <p class="text-xs text-gray-600 leading-relaxed mb-1">مش عندك إنستاباي؟ حمّله من <a href="https://play.google.com/store/apps/details?id=com.egyptianbanks.instapay" target="_blank" rel="noopener" class="font-bold text-navy underline">Google Play</a> أو <a href="https://apps.apple.com/eg/app/instapay-egypt/id1592108795" target="_blank" rel="noopener" class="font-bold text-navy underline">App Store</a>.</p>
                 </div>
+
+                <div id="panelVodafone" role="tabpanel" aria-labelledby="tabVodafone" class="hidden">
+                    <div class="bg-slateLight rounded-xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-bold text-gray-600 mb-1">رقم محفظة فودافون كاش</div>
+                            <div dir="ltr" class="font-black text-navy text-xl sm:text-2xl select-all">01551783209</div>
+                            <div class="text-xs text-gray-600 mt-1">باسم <span dir="ltr" class="font-bold">Mohamed Mostafa Mohamed</span></div>
+                        </div>
+                        <button type="button" data-copy="01551783209" data-method="vodafone" aria-label="نسخ رقم محفظة فودافون كاش" class="copy-number bg-navy text-white font-bold text-sm px-4 py-3 rounded-xl shrink-0">نسخ الرقم</button>
+                    </div>
+                    <a href="tel:*9*7*01551783209*200%23" data-deposit-dial="full" class="bg-gold hover:bg-goldHover text-navy font-extrabold text-sm sm:text-base py-3.5 px-4 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 mb-2">
+                        <span>افتح فودافون كاش وادفع</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </a>
+                    <p class="text-xs text-gray-600 leading-relaxed mb-4">بيفتح لوحة الأرقام والكود جاهز <span dir="ltr" class="font-bold">*9*7*01551783209*200#</span> — دوس اتصال واكتب الرقم السري بتاع المحفظة.</p>
+                    <ol class="space-y-2 mb-4">
+                        <li class="flex items-start gap-3 text-sm text-gray-700 leading-relaxed"><span class="bg-navy text-white font-black text-xs rounded-full w-6 h-6 flex items-center justify-center shrink-0">1</span><span>دوس الزر اللي فوق، ودوس <strong class="text-navy">اتصال</strong> لما لوحة الأرقام تفتح.</span></li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 leading-relaxed"><span class="bg-navy text-white font-black text-xs rounded-full w-6 h-6 flex items-center justify-center shrink-0">2</span><span>اكتب الرقم السري بتاع المحفظة (6 أرقام) عشان تأكد تحويل <strong class="text-navy">200 جنيه</strong>.</span></li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 leading-relaxed"><span class="bg-navy text-white font-black text-xs rounded-full w-6 h-6 flex items-center justify-center shrink-0">3</span><span>لو الكود ما اشتغلش عندك: <a href="tel:*9*7%23" data-deposit-dial="menu" class="font-bold text-navy underline">اطلب <span dir="ltr">*9*7#</span></a> واختار تحويل الأموال، وبعدين الرقم والمبلغ والرقم السري.</span></li>
+                        <li class="flex items-start gap-3 text-sm text-gray-700 leading-relaxed"><span class="bg-navy text-white font-black text-xs rounded-full w-6 h-6 flex items-center justify-center shrink-0">4</span><span>ابعت صورة التحويل على واتساب من الزر اللي تحت، وهنأكد حجزك.</span></li>
+                    </ol>
+                </div>
+
+                <a id="depositWhatsapp" href="https://wa.me/201061552522?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D9%88%D9%91%D9%84%D8%AA%20%D8%B9%D8%B1%D8%A8%D9%88%D9%86%20%D9%83%D9%88%D8%B1%D8%B3%20Round%2023%20%28200%20%D8%AC%D9%86%D9%8A%D9%87%29%D8%8C%20%D9%88%D9%87%D8%A8%D8%B9%D8%AA%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84%20%D8%AF%D9%84%D9%88%D9%82%D8%AA%D9%8A." target="_blank" rel="noopener" class="bg-whatsapp hover:bg-whatsappHover text-white font-extrabold text-sm sm:text-base py-3.5 px-4 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 w-full">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>بعد الدفع: ابعت صورة التحويل على واتساب</span>
+                </a>
+                <p class="text-xs text-gray-600 leading-relaxed mt-2">اتأكد من الرقم والاسم قبل ما تأكد التحويل. التحويلات على إنستاباي بتظهر باسم المستفيد قبل التأكيد، ولو الاسم مش <span dir="ltr" class="font-bold">Mohamed Mostafa Mohamed</span> متكملش.</p>
             </div>
             <div class="bg-navy text-white rounded-2xl p-6 sm:p-8">
                 <h3 class="text-lg sm:text-xl font-black mb-4">إمتى تقدر تسترد فلوسك؟</h3>
@@ -1466,6 +1509,47 @@
             document.getElementById('copyStatus').textContent = ok ? 'اتنسخ الرقم' : 'النسخ مش متاح، انسخ الرقم يدويًا';
             setTimeout(() => { btn.textContent = 'نسخ الرقم'; }, 2500);
         }));
+
+        // Deposit block: method tabs + method-aware WhatsApp message
+        (function () {
+            const tabs = document.querySelectorAll('[data-deposit-tab]');
+            const panels = {
+                instapay: document.getElementById('panelInstapay'),
+                vodafone: document.getElementById('panelVodafone')
+            };
+            const wa = document.getElementById('depositWhatsapp');
+            const waBase = 'https://wa.me/201061552522?text=';
+            const waText = {
+                instapay: 'السلام عليكم، حوّلت عربون كورس Round 23 (200 جنيه) على إنستاباي، وهبعت صورة التحويل دلوقتي.',
+                vodafone: 'السلام عليكم، حوّلت عربون كورس Round 23 (200 جنيه) على فودافون كاش، وهبعت صورة التحويل دلوقتي.'
+            };
+            function pick(key) {
+                tabs.forEach(function (b) {
+                    const on = b.getAttribute('data-deposit-tab') === key;
+                    b.setAttribute('aria-selected', on ? 'true' : 'false');
+                    b.classList.toggle('bg-navy', on); b.classList.toggle('text-white', on);
+                    b.classList.toggle('bg-white', !on); b.classList.toggle('text-navy', !on);
+                    b.classList.toggle('border-navy', on); b.classList.toggle('border-gray-200', !on);
+                });
+                Object.keys(panels).forEach(function (k) { panels[k].classList.toggle('hidden', k !== key); });
+                if (wa) wa.href = waBase + encodeURIComponent(waText[key]);
+            }
+            tabs.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    const key = b.getAttribute('data-deposit-tab');
+                    pick(key);
+                    lhubEvent('deposit_method_select', { method: key });
+                });
+            });
+            pick('instapay');
+            document.querySelectorAll('#deposit .copy-number').forEach(function (b) {
+                b.addEventListener('click', function () { lhubEvent('deposit_number_copy', { method: b.getAttribute('data-method') || 'unknown' }); });
+            });
+            document.querySelectorAll('#deposit [data-deposit-dial]').forEach(function (a) {
+                a.addEventListener('click', function () { lhubEvent('deposit_dial', { code: a.getAttribute('data-deposit-dial') }); });
+            });
+            if (wa) wa.addEventListener('click', function () { lhubEvent('deposit_whatsapp_confirm', { booking_step: 'deposit_whatsapp' }); });
+        })();
 
         // 4. Booking Form Validation & WhatsApp Confirmation Modal
         const bookingForm = document.getElementById('bookingForm');
