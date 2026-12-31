@@ -10,10 +10,32 @@
       gtag('js', new Date());
       gtag('config', 'G-CM4HPT0NKV');
     </script>
+    <!-- Meta pixel: dataset "Logistics HUB Academy" (ID 1191237366974520). PageView on load; Lead only on the validated booking form submit and the WhatsApp confirm click. -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1191237366974520');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1191237366974520&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
     <!-- Booking signals: distinct GA4 events so a booking can be told apart from a visit or a generic outbound click -->
     <script>
+      // Only these two booking actions become a Meta Lead, mirroring the GA4 booking signals below
+      var lhubLeadEvents = { booking_form_submit: true, booking_whatsapp_confirm: true };
       window.lhubEvent = function (name, params) {
         try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (err) {}
+        try {
+          if (lhubLeadEvents[name] && typeof fbq === 'function') {
+            fbq('track', 'Lead', { content_name: 'Round 23 course booking', content_category: name });
+          }
+        } catch (err) {}
       };
       document.addEventListener('click', function (ev) {
         var t = ev.target;
