@@ -10,6 +10,24 @@
       gtag('js', new Date());
       gtag('config', 'G-CM4HPT0NKV');
     </script>
+    <!-- Booking signals: distinct GA4 events so a booking can be told apart from a visit or a generic outbound click -->
+    <script>
+      window.lhubEvent = function (name, params) {
+        try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (err) {}
+      };
+      document.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        var cta = t.closest('a[href="#booking"]');
+        if (cta) {
+          lhubEvent('booking_cta_click', { cta_location: cta.getAttribute('data-cta-location') || 'unknown' });
+          return;
+        }
+        if (t.closest('#whatsappConfirmLink')) {
+          lhubEvent('booking_whatsapp_confirm', { booking_step: 'whatsapp_confirm', link_domain: 'wa.me' });
+        }
+      }, true);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logistics HUB Academy | كورس الشحن الدولي واللوجستيات والتخليص الجمركي - Round 23</title>
 
@@ -267,7 +285,7 @@
             </nav>
 
             <!-- Header CTA Button -->
-            <a href="#booking" class="bg-gold hover:bg-goldHover text-navy font-black text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-md transition-all active:scale-95 flex items-center gap-1.5">
+            <a href="#booking" data-cta-location="header" class="bg-gold hover:bg-goldHover text-navy font-black text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-md transition-all active:scale-95 flex items-center gap-1.5">
                 <span>احجز مكانك</span>
                 <i class="fa-solid fa-arrow-left text-xs"></i>
             </a>
@@ -330,7 +348,7 @@
 
                     <!-- Primary CTA Button -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-                        <a href="#booking" class="w-full sm:w-auto bg-gold hover:bg-goldHover text-navy font-black text-base sm:text-lg px-9 py-4 rounded-xl shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <a href="#booking" data-cta-location="hero" class="w-full sm:w-auto bg-gold hover:bg-goldHover text-navy font-black text-base sm:text-lg px-9 py-4 rounded-xl shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2">
                             <span>احجز مكانك الآن</span>
                             <i class="fa-solid fa-arrow-left"></i>
                         </a>
@@ -1329,7 +1347,7 @@
                 <span class="text-navy font-black text-lg sm:text-2xl">1,500 جنيه</span>
                 <span class="bg-red-100 text-red-700 text-xs font-extrabold px-2 py-0.5 rounded-full">(خصم 70%)</span>
             </div>
-            <a href="#booking" class="bg-gold hover:bg-goldHover text-navy font-black text-sm sm:text-base px-6 sm:px-8 py-2.5 rounded-xl shadow-md transition-all active:scale-95">
+            <a href="#booking" data-cta-location="sticky" class="bg-gold hover:bg-goldHover text-navy font-black text-sm sm:text-base px-6 sm:px-8 py-2.5 rounded-xl shadow-md transition-all active:scale-95">
                 احجز مكانك
             </a>
         </div>
@@ -1472,6 +1490,13 @@
                 formError.classList.remove('hidden');
                 return;
             }
+
+            lhubEvent('booking_form_submit', {
+                attendance_mode: attendanceMode,
+                experience: experience,
+                governorate: governorate,
+                has_notes: notes ? 'yes' : 'no'
+            });
 
             modalSummary.innerHTML = `
                 <div><span class="font-bold">الاسم:</span> ${fullName}</div>
