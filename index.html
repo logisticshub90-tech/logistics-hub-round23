@@ -271,6 +271,9 @@
         @media (min-width: 641px) {
             .modules-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 64rem; align-items: start; }
             .modules-col + .modules-col { margin-top: 0; }
+            /* Every module button is the same height so the two columns line up row for row */
+            .module-toggle { min-height: 6.7rem; align-items: center; }
+            .module-chevron { margin-top: 0; }
         }
         .module-item {
             background: #ffffff;
@@ -2175,6 +2178,22 @@
                 });
             }
 
+            var moduleToggles = Array.prototype.slice.call(document.querySelectorAll('.module-toggle'));
+
+            function equalizeModules() {
+                if (!moduleToggles.length) return;
+                moduleToggles.forEach(function (btn) { btn.style.minHeight = ''; });
+                if (!mq.matches) return;
+                var tallest = 0;
+                moduleToggles.forEach(function (btn) {
+                    var h = btn.getBoundingClientRect().height;
+                    if (h > tallest) tallest = h;
+                });
+                if (!tallest) return;
+                tallest = Math.ceil(tallest);
+                moduleToggles.forEach(function (btn) { btn.style.minHeight = tallest + 'px'; });
+            }
+
             Array.prototype.forEach.call(document.querySelectorAll('.module-toggle'), function (btn) {
                 var panel = document.getElementById(btn.getAttribute('aria-controls'));
                 if (!panel) return;
@@ -2185,10 +2204,17 @@
                 });
             });
 
-            function sync() { syncJobs(); syncCreds(); }
+            function sync() { syncJobs(); syncCreds(); equalizeModules(); }
             if (mq.addEventListener) mq.addEventListener('change', sync);
             else if (mq.addListener) mq.addListener(sync);
             sync();
+            window.addEventListener('load', equalizeModules);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalizeModules);
+            var resizeTimer = null;
+            window.addEventListener('resize', function () {
+                if (resizeTimer) clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(equalizeModules, 120);
+            });
         })();
     </script>
 <script src="assistant.js?v=7" defer></script>
