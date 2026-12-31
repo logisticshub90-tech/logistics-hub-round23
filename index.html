@@ -265,7 +265,13 @@
             .jobs-note { padding: 0.875rem 1.5rem 1.125rem; font-size: 0.75rem; }
         }
         /* Curriculum: every module is a button that opens its topics */
-        .modules-list { display: flex; flex-direction: column; gap: 0.75rem; max-width: 48rem; margin: 0 auto; }
+        .modules-list { max-width: 48rem; margin: 0 auto; }
+        .modules-col { display: flex; flex-direction: column; gap: 0.75rem; }
+        .modules-col + .modules-col { margin-top: 0.75rem; }
+        @media (min-width: 641px) {
+            .modules-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 64rem; align-items: start; }
+            .modules-col + .modules-col { margin-top: 0; }
+        }
         .module-item {
             background: #ffffff;
             border: 1px solid #e5e7eb;
@@ -712,247 +718,251 @@
             </div>
 
                         <div class="modules-list">
-                <!-- Module 01 -->
-                <div class="module-item">
-                    <button type="button" id="moduleBtn01" class="module-toggle" aria-expanded="false" aria-controls="modulePanel01">
-                        <span class="module-num">01</span>
-                        <span class="module-head">
-                            <span class="module-title">إجراءات الاستيراد والتصدير والتخليص الجمركي</span>
-                            <span class="module-sub"><i class="fa-solid fa-ship text-gold"></i> دورة الشحنة الكاملة</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="module-panel" id="modulePanel01" role="region" aria-labelledby="moduleBtn01" hidden>
-                        <ul class="module-topics">
-                        <li>مستندات فتح ملف الاستيراد: السجل التجاري، البطاقة الضريبية، بطاقة سجل المستوردين من هيئة الرقابة على الصادرات والواردات، والتوقيع الإلكتروني.</li>
-                        <li>دورة الشحنة خطوة بخطوة: التعاقد، الحجز، الشحن، الوصول، التسجيل المسبق، البيان الجمركي، الإفراج، التسليم.</li>
-                        <li>أنواع الإفراج: نهائي، ومؤقت بضمان، وإفراج تحت التحفظ.</li>
-                        <li>الموافقات والجهات الرقابية: الحجر الزراعي والبيطري، والرقابة على الصادرات والواردات، والجهة المختصة حسب نوع البضاعة.</li>
-                        <li>دور المخلص الجمركي والتوكيل المطلوب، ومسار البيان من مأمورية الجمارك لحد خروج الشحنة من الميناء.</li>
-                        </ul>
+                <div class="modules-col">
+                    <!-- Module 01 -->
+                    <div class="module-item">
+                        <button type="button" id="moduleBtn01" class="module-toggle" aria-expanded="false" aria-controls="modulePanel01">
+                            <span class="module-num">01</span>
+                            <span class="module-head">
+                                <span class="module-title">إجراءات الاستيراد والتصدير والتخليص الجمركي</span>
+                                <span class="module-sub"><i class="fa-solid fa-ship text-gold"></i> دورة الشحنة الكاملة</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="module-panel" id="modulePanel01" role="region" aria-labelledby="moduleBtn01" hidden>
+                            <ul class="module-topics">
+                            <li>مستندات فتح ملف الاستيراد: السجل التجاري، البطاقة الضريبية، بطاقة سجل المستوردين من هيئة الرقابة على الصادرات والواردات، والتوقيع الإلكتروني.</li>
+                            <li>دورة الشحنة خطوة بخطوة: التعاقد، الحجز، الشحن، الوصول، التسجيل المسبق، البيان الجمركي، الإفراج، التسليم.</li>
+                            <li>أنواع الإفراج: نهائي، ومؤقت بضمان، وإفراج تحت التحفظ.</li>
+                            <li>الموافقات والجهات الرقابية: الحجر الزراعي والبيطري، والرقابة على الصادرات والواردات، والجهة المختصة حسب نوع البضاعة.</li>
+                            <li>دور المخلص الجمركي والتوكيل المطلوب، ومسار البيان من مأمورية الجمارك لحد خروج الشحنة من الميناء.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Module 02 -->
+                    <div class="module-item">
+                        <button type="button" id="moduleBtn02" class="module-toggle" aria-expanded="false" aria-controls="modulePanel02">
+                            <span class="module-num">02</span>
+                            <span class="module-head">
+                                <span class="module-title">العقود الدولية Incoterms 2020 وطرق الدفع</span>
+                                <span class="module-sub"><i class="fa-solid fa-file-contract text-gold"></i> شروط التسليم والدفع الدولي</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="module-panel" id="modulePanel02" role="region" aria-labelledby="moduleBtn02" hidden>
+                            <ul class="module-topics">
+                            <li>القواعد الإحدى عشر مقسمة: اللي للنقل البحري (FAS, FOB, CFR, CIF) واللي لأي وسيلة نقل (EXW, FCA, CPT, CIP, DAP, DPU, DDP).</li>
+                            <li>نقطة انتقال المخاطر مقابل نقطة انتقال التكلفة، والفرق العملي بين CIF وCIP في التأمين، وبين CFR وCPT.</li>
+                            <li>مين بيعمل إيه في كل قاعدة: التصدير، التخليص، النولون، والتأمين.</li>
+                            <li>طرق الدفع: تحويل مقدم، اعتماد مستندي، الدفع عند الاطلاع، والتحصيل المستندي D/P وD/A.</li>
+                            <li>مستندات الاعتماد وشروط المطابقة اللي بتأخر الصرف، وقواعد UCP 600 الحاكمة.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Module 03 -->
+                    <div class="module-item">
+                        <button type="button" id="moduleBtn03" class="module-toggle" aria-expanded="false" aria-controls="modulePanel03">
+                            <span class="module-num">03</span>
+                            <span class="module-head">
+                                <span class="module-title">التوكيلات الملاحية وشركات الشحن: إيميلات وحجز وتسعير</span>
+                                <span class="module-sub"><i class="fa-solid fa-envelope-open-text text-gold"></i> تواصل وحجز احترافي</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="module-panel" id="modulePanel03" role="region" aria-labelledby="moduleBtn03" hidden>
+                            <ul class="module-topics">
+                            <li>الفرق بين الوكيل الملاحي وشركة الشحن الدولي والناقل، ومين مسؤول عن إيه.</li>
+                            <li>إيميل طلب عرض سعر وعناصره: وصف البضاعة، البند الجمركي، الوزن والقيمة، ميناء التحميل والوصول، نوع الحاوية، شرط التسليم، وموعد الشحن.</li>
+                            <li>تفكيك عرض السعر: النولون + الرسوم المحلية + الرسوم الإضافية (BAF/CAF، PSS).</li>
+                            <li>تأكيد الحجز ورقم الحجز، ومواعيد القطع لتسليم البضاعة والمستندات، وتعديل الحجز أو إلغاؤه.</li>
+                            <li>متابعة الشحنة: إشعار الوصول، وإدراج الحاوية على المنافيست، والمتابعة من التحميل لحد التفريغ.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Module 04 -->
+                    <div class="module-item">
+                        <button type="button" id="moduleBtn04" class="module-toggle" aria-expanded="false" aria-controls="modulePanel04">
+                            <span class="module-num">04</span>
+                            <span class="module-head">
+                                <span class="module-title">الشحن الكامل FCL والمجمع LCL</span>
+                                <span class="module-sub"><i class="fa-solid fa-boxes-stacked text-gold"></i> الحاويات وحساب النولون</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="module-panel" id="modulePanel04" role="region" aria-labelledby="moduleBtn04" hidden>
+                            <ul class="module-topics">
+                            <li>الفرق بين الشحنة الكاملة والمجمعة، وإمتى الـ LCL يطلع أغلى من حاوية كاملة.</li>
+                            <li>أنواع الحاويات ومقاساتها: 20 و40 و40 High Cube، والمبرد، والأوبن توب، والفلات راك.</li>
+                            <li>حساب النولون: لكل حاوية في الـ FCL، وعلى أساس W/M في الـ LCL، والوزن الحجمي.</li>
+                            <li>حساب CBM وحجم الشحنة، واستغلال مساحة الحاوية وحدود الوزن المسموح.</li>
+                            <li>رسوم المناولة على الحاوية في الميناء، والفرق بين FCL/FCL وFCL/LCL.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Module 05 -->
+                    <div class="module-item">
+                        <button type="button" id="moduleBtn05" class="module-toggle" aria-expanded="false" aria-controls="modulePanel05">
+                            <span class="module-num">05</span>
+                            <span class="module-head">
+                                <span class="module-title">البضائع الخطرة والتأمين البحري وشروط ICC</span>
+                                <span class="module-sub"><i class="fa-solid fa-shield-halved text-gold"></i> الحماية والتأمين الدولي</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="module-panel" id="modulePanel05" role="region" aria-labelledby="moduleBtn05" hidden>
+                            <ul class="module-topics">
+                            <li>تصنيف الأمم المتحدة للبضائع الخطرة (الفئات 1 إلى 9)، ورقم UN، والملصقات، وإقرار الشاحن.</li>
+                            <li>متطلبات شحن البضائع الخطرة بحرًا: الكود البحري الدولي (IMDG)، والتعبئة والتستيف، والموافقات قبل الحجز.</li>
+                            <li>شروط معهد لندن للشحن (ICC): الفرق بين A وB وC في نطاق التغطية، وإيه المستثنى في كل شرط.</li>
+                            <li>القيمة المؤمنة، ونسبة التحمل، وأساس التعويض، وإضافات خطر الحرب والإضرابات.</li>
+                            <li>خطوات عمل المطالبة: الإخطار بالضرر، ومحضر المعاينة، ومستندات المطالبة.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Module 06 -->
+                    <div class="module-item">
+                        <button type="button" id="moduleBtn06" class="module-toggle" aria-expanded="false" aria-controls="modulePanel06">
+                            <span class="module-num">06</span>
+                            <span class="module-head">
+                                <span class="module-title">مستندات الشحن وأنواع البوالص وإذن التسليم</span>
+                                <span class="module-sub"><i class="fa-solid fa-file-invoice text-gold"></i> B/L, MBL, HBL, D/O</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="module-panel" id="modulePanel06" role="region" aria-labelledby="moduleBtn06" hidden>
+                            <ul class="module-topics">
+                            <li>الفرق بين البوليصة الأم (MBL) من الخط الملاحي والبوليصة الفرعية (HBL) من وكيل الشحن، وإزاي بيتربطوا.</li>
+                            <li>خانات البوليصة: الشاحن، المرسل إليه، المبلَّغ عنه، وصف البضاعة، عدد الطرود، العلامات، وميناء التحميل والتفريغ.</li>
+                            <li>بوليصة أصلية قابلة للتداول مقابل Telex Release وSea Waybill غير القابلة للتداول، والتظهير والتحويل.</li>
+                            <li>إذن التسليم (D/O): علاقته بالبوليصة الأصلية أو إذن الخط الملاحي، ومين بيستلم على أساسه.</li>
+                            <li>باقي المستندات ومطابقتها: الفاتورة التجارية، وقائمة التعبئة، وشهادة المنشأ، وشهادات الفحص.</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
-                <!-- Module 02 -->
-                <div class="module-item">
-                    <button type="button" id="moduleBtn02" class="module-toggle" aria-expanded="false" aria-controls="modulePanel02">
-                        <span class="module-num">02</span>
-                        <span class="module-head">
-                            <span class="module-title">العقود الدولية Incoterms 2020 وطرق الدفع</span>
-                            <span class="module-sub"><i class="fa-solid fa-file-contract text-gold"></i> شروط التسليم والدفع الدولي</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="module-panel" id="modulePanel02" role="region" aria-labelledby="moduleBtn02" hidden>
-                        <ul class="module-topics">
-                        <li>القواعد الإحدى عشر مقسمة: اللي للنقل البحري (FAS, FOB, CFR, CIF) واللي لأي وسيلة نقل (EXW, FCA, CPT, CIP, DAP, DPU, DDP).</li>
-                        <li>نقطة انتقال المخاطر مقابل نقطة انتقال التكلفة، والفرق العملي بين CIF وCIP في التأمين، وبين CFR وCPT.</li>
-                        <li>مين بيعمل إيه في كل قاعدة: التصدير، التخليص، النولون، والتأمين.</li>
-                        <li>طرق الدفع: تحويل مقدم، اعتماد مستندي، الدفع عند الاطلاع، والتحصيل المستندي D/P وD/A.</li>
-                        <li>مستندات الاعتماد وشروط المطابقة اللي بتأخر الصرف، وقواعد UCP 600 الحاكمة.</li>
-                        </ul>
+                <div class="modules-col">
+                    <!-- Module 07 -->
+                    <div class="module-item">
+                        <button type="button" id="moduleBtn07" class="module-toggle" aria-expanded="false" aria-controls="modulePanel07">
+                            <span class="module-num">07</span>
+                            <span class="module-head">
+                                <span class="module-title">الأرضيات وغرامات الحاويات وفترة السماح</span>
+                                <span class="module-sub"><i class="fa-solid fa-hourglass-half text-gold"></i> Demurrage & Detention</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="module-panel" id="modulePanel07" role="region" aria-labelledby="moduleBtn07" hidden>
+                            <ul class="module-topics">
+                            <li>الفرق بين الأرضيات (تخزين في الميناء)، والديمرج (الحاوية محملة جوه الميناء)، والديتنشن (الحاوية بره الميناء).</li>
+                            <li>فترة السماح: مين بيمنحها، وبداية حساب كل نوع، وإمتى بيقف العد.</li>
+                            <li>إزاي الغرامة بتتحسب: شرائح يومية تصاعدية حسب نوع الحاوية والخط الملاحي، وتراكمها على أكتر من حاوية.</li>
+                            <li>أسباب الغرامة الشائعة: تأخر إذن التسليم، أو التخليص، أو المستندات، أو النقل، أو إرجاع الفارغة.</li>
+                            <li>إجراءات التخفيف: طلب تمديد قبل انتهاء المدة، وطلب إلغاء أو تخفيض بالمستندات المؤيدة.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Module 08 -->
+                    <div class="module-item">
+                        <button type="button" id="moduleBtn08" class="module-toggle" aria-expanded="false" aria-controls="modulePanel08">
+                            <span class="module-num">08</span>
+                            <span class="module-head">
+                                <span class="module-title">التسجيل المسبق للشحنات ACI وإدراج بيانات ACID و UCR</span>
+                                <span class="module-sub"><i class="fa-solid fa-barcode text-gold"></i> منظومة التسجيل المسبق</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="module-panel" id="modulePanel08" role="region" aria-labelledby="moduleBtn08" hidden>
+                            <ul class="module-topics">
+                            <li>نظام ACI: تسجيل الشحنة قبل الشحن على منصة نافذة، ومين بيسجل إيه.</li>
+                            <li>بيانات ACID: بيانات المستورد والرقم الضريبي، والمصدر، والفاتورة وقيمتها وعملتها، والأصناف والبنود الجمركية، والأوزان، وميناء الشحن والوصول.</li>
+                            <li>إدراج رقم ACID على مستندات الشحنة: الفاتورة، وقائمة التعبئة، وبوليصة الشحن، والمنافيست عند الناقل.</li>
+                            <li>UCR: رقم القيد الموحد للشحنات المصدَّرة من مصر، ومين بيطلبه من نافذة، وإمتى الخط الملاحي بيطلبه.</li>
+                            <li>الأخطاء اللي بتوقف الشحنة: بيانات مش مطابقة للفاتورة، أو شحنة اتشحنت قبل التسجيل، أو إدراج ناقص على البوليصة.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Module 09 -->
+                    <div class="module-item">
+                        <button type="button" id="moduleBtn09" class="module-toggle" aria-expanded="false" aria-controls="modulePanel09">
+                            <span class="module-num">09</span>
+                            <span class="module-head">
+                                <span class="module-title">التصنيف والقيمة الجمركية والضرائب</span>
+                                <span class="module-sub"><i class="fa-solid fa-calculator text-gold"></i> HS Code والرسوم</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="module-panel" id="modulePanel09" role="region" aria-labelledby="moduleBtn09" hidden>
+                            <ul class="module-topics">
+                            <li>هيكل البند الجمركي: الأرقام الستة الدولية + بند التعريفة الوطني، وقواعد التصنيف العامة لما يبقى فيه أكتر من احتمال.</li>
+                            <li>القيمة الجمركية: أساس CIF، وقيمة الصفقة، والإضافات، وإمتى الجمرك يلجأ لتقدير تاني.</li>
+                            <li>حساب الضريبة الجمركية على البند، ثم ضريبة القيمة المضافة والرسوم الأخرى، وترتيب حسابها فوق بعض.</li>
+                            <li>أثر شهادة المنشأ والاتفاقيات التفضيلية على نسبة الضريبة، والمستند اللي يثبت المنشأ.</li>
+                            <li>تمرين حساب كامل لشحنة: من الفاتورة والبند لحد إجمالي المطلوب سداده.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Module 10 -->
+                    <div class="module-item">
+                        <button type="button" id="moduleBtn10" class="module-toggle" aria-expanded="false" aria-controls="modulePanel10">
+                            <span class="module-num">10</span>
+                            <span class="module-head">
+                                <span class="module-title">التطبيق العملي على Nafeza و CargoX</span>
+                                <span class="module-sub"><i class="fa-solid fa-laptop-code text-gold"></i> تدريب مباشر على المنصات</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="module-panel" id="modulePanel10" role="region" aria-labelledby="moduleBtn10" hidden>
+                            <ul class="module-topics">
+                            <li>نافذة: إنشاء حساب الشركة وحسابات المفوضين، والتوقيع الإلكتروني، وفتح طلب ACID ومتابعة حالته.</li>
+                            <li>نافذة: تقديم البيان ومستنداته، والرد على ملاحظات الجمرك والجهات الرقابية، وسداد الرسوم إلكترونيًا.</li>
+                            <li>CargoX: تسجيل الشركة والتحقق منها، واستقبال إشعار الشحنة، وتكوين مظروف المستندات ورفعها.</li>
+                            <li>ربط ACID بالمستندات على CargoX، وختم المظروف وإرساله، ومتابعة حالة المستند.</li>
+                            <li>تمارين على شحنة كاملة من التسجيل المسبق لحد الإفراج، مع الأخطاء الشائعة على المنصتين.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Module 11 -->
+                    <div class="module-item">
+                        <button type="button" id="moduleBtn11" class="module-toggle" aria-expanded="false" aria-controls="modulePanel11">
+                            <span class="module-num">11</span>
+                            <span class="module-head">
+                                <span class="module-title">دراسات حالة من الواقع</span>
+                                <span class="module-sub"><i class="fa-solid fa-briefcase text-gold"></i> تحليل شحنات حقيقية ومشاكل سوق العمل وكيفية حلها باحترافية</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="module-panel" id="modulePanel11" role="region" aria-labelledby="moduleBtn11" hidden>
+                            <ul class="module-topics">
+                            <li>حالات: تأخير إفراج بسبب مستند ناقص، وغرامة أرضيات، ونزاع على التصنيف، ورفض جهة رقابية.</li>
+                            <li>طريقة التحليل: تسلسل الأحداث، وتحديد المسؤول، والمستندات الناقصة، وحساب التكلفة الفعلية للخطأ.</li>
+                            <li>مهارات التعامل: مراسلة الخط الملاحي والمخلص والمورد، والتفاوض، وتوثيق كل خطوة.</li>
+                            <li>ضغوط سوق العمل: العميل المستعجل، والمواعيد المتعارضة، والتنسيق بين أطراف الشحنة.</li>
+                            <li>درس مستفاد وقائمة تحقق تمنع تكرار المشكلة في الشحنة الجاية.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Module 12 -->
+                    <div class="module-item">
+                        <button type="button" id="moduleBtn12" class="module-toggle" aria-expanded="false" aria-controls="modulePanel12">
+                            <span class="module-num">12</span>
+                            <span class="module-head">
+                                <span class="module-title">تكاليف الشحنة وتحليل الانحرافات</span>
+                                <span class="module-sub"><i class="fa-solid fa-file-invoice text-gold"></i> تصنيف تكاليف كل مرحلة، ومتابعة انحرافات كل عملية</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
+                        </button>
+                        <div class="module-panel" id="modulePanel12" role="region" aria-labelledby="moduleBtn12" hidden>
+                            <ul class="module-topics">
+                            <li>تصنيف التكلفة على مراحل الشحنة: قبل الشحن، والنولون والرسوم الإضافية، والميناء، والجمارك، وبعد الوصول.</li>
+                            <li>الفرق بين التكلفة الثابتة والمتغيرة، وحساب تكلفة الوصول للوحدة أو للطن.</li>
+                            <li>موازنة تقديرية للشحنة ومقارنتها بالفعلي بند بند.</li>
+                            <li>تحليل الانحراف: زيادة أو نقص، والسبب، وأثره على سعر البيع.</li>
+                            <li>مؤشرات للمتابعة: تكلفة الحاوية، وتكلفة المتر المكعب، ونسبة الرسوم من قيمة الشحنة.</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
-                <!-- Module 03 -->
-                <div class="module-item">
-                    <button type="button" id="moduleBtn03" class="module-toggle" aria-expanded="false" aria-controls="modulePanel03">
-                        <span class="module-num">03</span>
-                        <span class="module-head">
-                            <span class="module-title">التوكيلات الملاحية وشركات الشحن: إيميلات وحجز وتسعير</span>
-                            <span class="module-sub"><i class="fa-solid fa-envelope-open-text text-gold"></i> تواصل وحجز احترافي</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="module-panel" id="modulePanel03" role="region" aria-labelledby="moduleBtn03" hidden>
-                        <ul class="module-topics">
-                        <li>الفرق بين الوكيل الملاحي وشركة الشحن الدولي والناقل، ومين مسؤول عن إيه.</li>
-                        <li>إيميل طلب عرض سعر وعناصره: وصف البضاعة، البند الجمركي، الوزن والقيمة، ميناء التحميل والوصول، نوع الحاوية، شرط التسليم، وموعد الشحن.</li>
-                        <li>تفكيك عرض السعر: النولون + الرسوم المحلية + الرسوم الإضافية (BAF/CAF، PSS).</li>
-                        <li>تأكيد الحجز ورقم الحجز، ومواعيد القطع لتسليم البضاعة والمستندات، وتعديل الحجز أو إلغاؤه.</li>
-                        <li>متابعة الشحنة: إشعار الوصول، وإدراج الحاوية على المنافيست، والمتابعة من التحميل لحد التفريغ.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Module 04 -->
-                <div class="module-item">
-                    <button type="button" id="moduleBtn04" class="module-toggle" aria-expanded="false" aria-controls="modulePanel04">
-                        <span class="module-num">04</span>
-                        <span class="module-head">
-                            <span class="module-title">الشحن الكامل FCL والمجمع LCL</span>
-                            <span class="module-sub"><i class="fa-solid fa-boxes-stacked text-gold"></i> الحاويات وحساب النولون</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="module-panel" id="modulePanel04" role="region" aria-labelledby="moduleBtn04" hidden>
-                        <ul class="module-topics">
-                        <li>الفرق بين الشحنة الكاملة والمجمعة، وإمتى الـ LCL يطلع أغلى من حاوية كاملة.</li>
-                        <li>أنواع الحاويات ومقاساتها: 20 و40 و40 High Cube، والمبرد، والأوبن توب، والفلات راك.</li>
-                        <li>حساب النولون: لكل حاوية في الـ FCL، وعلى أساس W/M في الـ LCL، والوزن الحجمي.</li>
-                        <li>حساب CBM وحجم الشحنة، واستغلال مساحة الحاوية وحدود الوزن المسموح.</li>
-                        <li>رسوم المناولة على الحاوية في الميناء، والفرق بين FCL/FCL وFCL/LCL.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Module 05 -->
-                <div class="module-item">
-                    <button type="button" id="moduleBtn05" class="module-toggle" aria-expanded="false" aria-controls="modulePanel05">
-                        <span class="module-num">05</span>
-                        <span class="module-head">
-                            <span class="module-title">البضائع الخطرة والتأمين البحري وشروط ICC</span>
-                            <span class="module-sub"><i class="fa-solid fa-shield-halved text-gold"></i> الحماية والتأمين الدولي</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="module-panel" id="modulePanel05" role="region" aria-labelledby="moduleBtn05" hidden>
-                        <ul class="module-topics">
-                        <li>تصنيف الأمم المتحدة للبضائع الخطرة (الفئات 1 إلى 9)، ورقم UN، والملصقات، وإقرار الشاحن.</li>
-                        <li>متطلبات شحن البضائع الخطرة بحرًا: الكود البحري الدولي (IMDG)، والتعبئة والتستيف، والموافقات قبل الحجز.</li>
-                        <li>شروط معهد لندن للشحن (ICC): الفرق بين A وB وC في نطاق التغطية، وإيه المستثنى في كل شرط.</li>
-                        <li>القيمة المؤمنة، ونسبة التحمل، وأساس التعويض، وإضافات خطر الحرب والإضرابات.</li>
-                        <li>خطوات عمل المطالبة: الإخطار بالضرر، ومحضر المعاينة، ومستندات المطالبة.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Module 06 -->
-                <div class="module-item">
-                    <button type="button" id="moduleBtn06" class="module-toggle" aria-expanded="false" aria-controls="modulePanel06">
-                        <span class="module-num">06</span>
-                        <span class="module-head">
-                            <span class="module-title">مستندات الشحن وأنواع البوالص وإذن التسليم</span>
-                            <span class="module-sub"><i class="fa-solid fa-file-invoice text-gold"></i> B/L, MBL, HBL, D/O</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="module-panel" id="modulePanel06" role="region" aria-labelledby="moduleBtn06" hidden>
-                        <ul class="module-topics">
-                        <li>الفرق بين البوليصة الأم (MBL) من الخط الملاحي والبوليصة الفرعية (HBL) من وكيل الشحن، وإزاي بيتربطوا.</li>
-                        <li>خانات البوليصة: الشاحن، المرسل إليه، المبلَّغ عنه، وصف البضاعة، عدد الطرود، العلامات، وميناء التحميل والتفريغ.</li>
-                        <li>بوليصة أصلية قابلة للتداول مقابل Telex Release وSea Waybill غير القابلة للتداول، والتظهير والتحويل.</li>
-                        <li>إذن التسليم (D/O): علاقته بالبوليصة الأصلية أو إذن الخط الملاحي، ومين بيستلم على أساسه.</li>
-                        <li>باقي المستندات ومطابقتها: الفاتورة التجارية، وقائمة التعبئة، وشهادة المنشأ، وشهادات الفحص.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Module 07 -->
-                <div class="module-item">
-                    <button type="button" id="moduleBtn07" class="module-toggle" aria-expanded="false" aria-controls="modulePanel07">
-                        <span class="module-num">07</span>
-                        <span class="module-head">
-                            <span class="module-title">الأرضيات وغرامات الحاويات وفترة السماح</span>
-                            <span class="module-sub"><i class="fa-solid fa-hourglass-half text-gold"></i> Demurrage & Detention</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="module-panel" id="modulePanel07" role="region" aria-labelledby="moduleBtn07" hidden>
-                        <ul class="module-topics">
-                        <li>الفرق بين الأرضيات (تخزين في الميناء)، والديمرج (الحاوية محملة جوه الميناء)، والديتنشن (الحاوية بره الميناء).</li>
-                        <li>فترة السماح: مين بيمنحها، وبداية حساب كل نوع، وإمتى بيقف العد.</li>
-                        <li>إزاي الغرامة بتتحسب: شرائح يومية تصاعدية حسب نوع الحاوية والخط الملاحي، وتراكمها على أكتر من حاوية.</li>
-                        <li>أسباب الغرامة الشائعة: تأخر إذن التسليم، أو التخليص، أو المستندات، أو النقل، أو إرجاع الفارغة.</li>
-                        <li>إجراءات التخفيف: طلب تمديد قبل انتهاء المدة، وطلب إلغاء أو تخفيض بالمستندات المؤيدة.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Module 08 -->
-                <div class="module-item">
-                    <button type="button" id="moduleBtn08" class="module-toggle" aria-expanded="false" aria-controls="modulePanel08">
-                        <span class="module-num">08</span>
-                        <span class="module-head">
-                            <span class="module-title">التسجيل المسبق للشحنات ACI وإدراج بيانات ACID و UCR</span>
-                            <span class="module-sub"><i class="fa-solid fa-barcode text-gold"></i> منظومة التسجيل المسبق</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="module-panel" id="modulePanel08" role="region" aria-labelledby="moduleBtn08" hidden>
-                        <ul class="module-topics">
-                        <li>نظام ACI: تسجيل الشحنة قبل الشحن على منصة نافذة، ومين بيسجل إيه.</li>
-                        <li>بيانات ACID: بيانات المستورد والرقم الضريبي، والمصدر، والفاتورة وقيمتها وعملتها، والأصناف والبنود الجمركية، والأوزان، وميناء الشحن والوصول.</li>
-                        <li>إدراج رقم ACID على مستندات الشحنة: الفاتورة، وقائمة التعبئة، وبوليصة الشحن، والمنافيست عند الناقل.</li>
-                        <li>UCR: رقم القيد الموحد للشحنات المصدَّرة من مصر، ومين بيطلبه من نافذة، وإمتى الخط الملاحي بيطلبه.</li>
-                        <li>الأخطاء اللي بتوقف الشحنة: بيانات مش مطابقة للفاتورة، أو شحنة اتشحنت قبل التسجيل، أو إدراج ناقص على البوليصة.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Module 09 -->
-                <div class="module-item">
-                    <button type="button" id="moduleBtn09" class="module-toggle" aria-expanded="false" aria-controls="modulePanel09">
-                        <span class="module-num">09</span>
-                        <span class="module-head">
-                            <span class="module-title">التصنيف والقيمة الجمركية والضرائب</span>
-                            <span class="module-sub"><i class="fa-solid fa-calculator text-gold"></i> HS Code والرسوم</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="module-panel" id="modulePanel09" role="region" aria-labelledby="moduleBtn09" hidden>
-                        <ul class="module-topics">
-                        <li>هيكل البند الجمركي: الأرقام الستة الدولية + بند التعريفة الوطني، وقواعد التصنيف العامة لما يبقى فيه أكتر من احتمال.</li>
-                        <li>القيمة الجمركية: أساس CIF، وقيمة الصفقة، والإضافات، وإمتى الجمرك يلجأ لتقدير تاني.</li>
-                        <li>حساب الضريبة الجمركية على البند، ثم ضريبة القيمة المضافة والرسوم الأخرى، وترتيب حسابها فوق بعض.</li>
-                        <li>أثر شهادة المنشأ والاتفاقيات التفضيلية على نسبة الضريبة، والمستند اللي يثبت المنشأ.</li>
-                        <li>تمرين حساب كامل لشحنة: من الفاتورة والبند لحد إجمالي المطلوب سداده.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Module 10 -->
-                <div class="module-item">
-                    <button type="button" id="moduleBtn10" class="module-toggle" aria-expanded="false" aria-controls="modulePanel10">
-                        <span class="module-num">10</span>
-                        <span class="module-head">
-                            <span class="module-title">التطبيق العملي على Nafeza و CargoX</span>
-                            <span class="module-sub"><i class="fa-solid fa-laptop-code text-gold"></i> تدريب مباشر على المنصات</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="module-panel" id="modulePanel10" role="region" aria-labelledby="moduleBtn10" hidden>
-                        <ul class="module-topics">
-                        <li>نافذة: إنشاء حساب الشركة وحسابات المفوضين، والتوقيع الإلكتروني، وفتح طلب ACID ومتابعة حالته.</li>
-                        <li>نافذة: تقديم البيان ومستنداته، والرد على ملاحظات الجمرك والجهات الرقابية، وسداد الرسوم إلكترونيًا.</li>
-                        <li>CargoX: تسجيل الشركة والتحقق منها، واستقبال إشعار الشحنة، وتكوين مظروف المستندات ورفعها.</li>
-                        <li>ربط ACID بالمستندات على CargoX، وختم المظروف وإرساله، ومتابعة حالة المستند.</li>
-                        <li>تمارين على شحنة كاملة من التسجيل المسبق لحد الإفراج، مع الأخطاء الشائعة على المنصتين.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Module 11 -->
-                <div class="module-item">
-                    <button type="button" id="moduleBtn11" class="module-toggle" aria-expanded="false" aria-controls="modulePanel11">
-                        <span class="module-num">11</span>
-                        <span class="module-head">
-                            <span class="module-title">دراسات حالة من الواقع</span>
-                            <span class="module-sub"><i class="fa-solid fa-briefcase text-gold"></i> تحليل شحنات حقيقية ومشاكل سوق العمل وكيفية حلها باحترافية</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="module-panel" id="modulePanel11" role="region" aria-labelledby="moduleBtn11" hidden>
-                        <ul class="module-topics">
-                        <li>حالات: تأخير إفراج بسبب مستند ناقص، وغرامة أرضيات، ونزاع على التصنيف، ورفض جهة رقابية.</li>
-                        <li>طريقة التحليل: تسلسل الأحداث، وتحديد المسؤول، والمستندات الناقصة، وحساب التكلفة الفعلية للخطأ.</li>
-                        <li>مهارات التعامل: مراسلة الخط الملاحي والمخلص والمورد، والتفاوض، وتوثيق كل خطوة.</li>
-                        <li>ضغوط سوق العمل: العميل المستعجل، والمواعيد المتعارضة، والتنسيق بين أطراف الشحنة.</li>
-                        <li>درس مستفاد وقائمة تحقق تمنع تكرار المشكلة في الشحنة الجاية.</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Module 12 -->
-                <div class="module-item">
-                    <button type="button" id="moduleBtn12" class="module-toggle" aria-expanded="false" aria-controls="modulePanel12">
-                        <span class="module-num">12</span>
-                        <span class="module-head">
-                            <span class="module-title">تكاليف الشحنة وتحليل الانحرافات</span>
-                            <span class="module-sub"><i class="fa-solid fa-file-invoice text-gold"></i> تصنيف تكاليف كل مرحلة، ومتابعة انحرافات كل عملية</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-down module-chevron" aria-hidden="true"></i>
-                    </button>
-                    <div class="module-panel" id="modulePanel12" role="region" aria-labelledby="moduleBtn12" hidden>
-                        <ul class="module-topics">
-                        <li>تصنيف التكلفة على مراحل الشحنة: قبل الشحن، والنولون والرسوم الإضافية، والميناء، والجمارك، وبعد الوصول.</li>
-                        <li>الفرق بين التكلفة الثابتة والمتغيرة، وحساب تكلفة الوصول للوحدة أو للطن.</li>
-                        <li>موازنة تقديرية للشحنة ومقارنتها بالفعلي بند بند.</li>
-                        <li>تحليل الانحراف: زيادة أو نقص، والسبب، وأثره على سعر البيع.</li>
-                        <li>مؤشرات للمتابعة: تكلفة الحاوية، وتكلفة المتر المكعب، ونسبة الرسوم من قيمة الشحنة.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+            </div></div>
         </div>
     </section>
 
