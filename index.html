@@ -223,6 +223,37 @@
             line-height: 1.7;
             color: #6b7280;
         }
+        .jobs-heading {
+            margin: 0;
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+            font-weight: 800;
+            line-height: 1.6;
+            color: #0b2545;
+        }
+        .cred-more {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            margin-top: 0.75rem;
+            padding: 0.875rem 1rem;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 0.9375rem;
+            font-weight: 800;
+            line-height: 1.6;
+            color: #0b2545;
+            cursor: pointer;
+        }
+        .cred-extra[hidden] { display: none !important; }
+        .cred-more:hover { background: #f9fafb; }
+        .cred-more:focus-visible { outline: 2px solid #0b2545; outline-offset: 2px; }
+        .cred-chevron { font-size: 0.875rem; color: #fbc02d; transition: transform 0.3s ease; }
+        .cred-more[aria-expanded="true"] .cred-chevron { transform: rotate(180deg); }
         @media (min-width: 640px) {
             .jobs-section { padding: 3.5rem 0 2rem; }
             .jobs-inner { padding: 0 1.5rem; }
@@ -232,6 +263,15 @@
             .jobs-role-en { font-size: 0.8125rem; }
             .jobs-band { font-size: 0.9375rem; }
             .jobs-note { padding: 0.875rem 1.5rem 1.125rem; font-size: 0.75rem; }
+        }
+        /* Above 640px both lists are flat: no toggle, nothing collapsed */
+        @media (min-width: 641px) {
+            .jobs-heading { display: block !important; padding: 1.125rem 1.5rem; font-size: 1.125rem; }
+            .jobs-toggle { display: none; }
+            .jobs-panel { display: block !important; }
+            .cred-more { display: none; }
+            .cred-extra { display: flex !important; }
+            .cred-extra[hidden] { display: flex !important; }
         }
     </style>
 
@@ -818,7 +858,7 @@
                         </span>
                         الدرجات العلمية والاعتمادات الدولية
                     </h3>
-                    <ul class="grid md:grid-cols-2 gap-3 text-sm sm:text-base text-gray-700">
+                    <ul id="degreesList" class="grid md:grid-cols-2 gap-3 text-sm sm:text-base text-gray-700">
                         <li class="flex items-start gap-2.5 bg-slateLight/60 p-3 rounded-xl border border-gray-100">
                             <i class="fa-solid fa-circle-check text-gold mt-1 shrink-0"></i>
                             <span>دكتوراه فخرية في اللوجستيات وسلاسل الإمداد - مؤسسة مصر الدولية</span>
@@ -835,27 +875,31 @@
                             <i class="fa-solid fa-circle-check text-gold mt-1 shrink-0"></i>
                             <span>شهادة أعمال التخليص الجمركي - المعهد القومي للتدريب الجمركي (مصلحة الجمارك)</span>
                         </li>
-                        <li class="flex items-start gap-2.5 bg-slateLight/60 p-3 rounded-xl border border-gray-100">
+                        <li hidden class="cred-extra flex items-start gap-2.5 bg-slateLight/60 p-3 rounded-xl border border-gray-100">
                             <i class="fa-solid fa-circle-check text-gold mt-1 shrink-0"></i>
                             <span>شهادة العلوم الجمركية - الاتحاد العربي للمخلصين الجمركيين وجامعة الإسكندرية</span>
                         </li>
-                        <li class="flex items-start gap-2.5 bg-slateLight/60 p-3 rounded-xl border border-gray-100">
+                        <li hidden class="cred-extra flex items-start gap-2.5 bg-slateLight/60 p-3 rounded-xl border border-gray-100">
                             <i class="fa-solid fa-circle-check text-gold mt-1 shrink-0"></i>
                             <span>شهادة ورشة عمل الجمارك والنافذة والفاتورة الإلكترونية - الغرفة التجارية للقاهرة</span>
                         </li>
-                        <li class="flex items-start gap-2.5 bg-slateLight/60 p-3 rounded-xl border border-gray-100">
+                        <li hidden class="cred-extra flex items-start gap-2.5 bg-slateLight/60 p-3 rounded-xl border border-gray-100">
                             <i class="fa-solid fa-circle-check text-gold mt-1 shrink-0"></i>
                             <span>شهادة إدارة اللوجستيات وسلاسل الإمداد - Supply Chain Community</span>
                         </li>
-                        <li class="flex items-start gap-2.5 bg-slateLight/60 p-3 rounded-xl border border-gray-100">
+                        <li hidden class="cred-extra flex items-start gap-2.5 bg-slateLight/60 p-3 rounded-xl border border-gray-100">
                             <i class="fa-solid fa-circle-check text-gold mt-1 shrink-0"></i>
                             <span>منحة التحول الرقمي وتطبيقات الذكاء الاصطناعي - اتحاد الشباب ووزارة الشباب والرياضة</span>
                         </li>
-                        <li class="flex items-start gap-2.5 bg-slateLight/60 p-3 rounded-xl border border-gray-100 md:col-span-2">
+                        <li hidden class="cred-extra flex items-start gap-2.5 bg-slateLight/60 p-3 rounded-xl border border-gray-100 md:col-span-2">
                             <i class="fa-solid fa-circle-check text-gold mt-1 shrink-0"></i>
                             <span>شهادة المؤتمر الأول لتطبيقات الذكاء الاصطناعي في الأعمال - مؤسسة العلوم الإنسانية</span>
                         </li>
                     </ul>
+                    <button type="button" id="credentialsMore" class="cred-more" aria-expanded="false" aria-controls="degreesList">
+                        <span>شوف كل الشهادات</span>
+                        <i class="fa-solid fa-chevron-down cred-chevron" aria-hidden="true"></i>
+                    </button>
                 </div>
 
                 <!-- Tab 2 Panel -->
@@ -1238,6 +1282,7 @@
     <section id="jobs" class="jobs-section">
         <div class="jobs-inner">
             <div class="jobs-card">
+                <h2 id="jobsHeading" class="jobs-heading" hidden>هتشتغل إيه بعد الكورس؟</h2>
                 <button type="button" id="jobsToggle" class="jobs-toggle" aria-expanded="false" aria-controls="jobsPanel">
                     <span>هتشتغل إيه بعد الكورس؟</span>
                     <i class="fa-solid fa-chevron-down jobs-chevron" aria-hidden="true"></i>
@@ -1852,16 +1897,69 @@
         });
     </script>
     <script>
-        // Jobs card: expand the roles list in the normal page flow
+        // Phones only: the jobs list and the certificates list collapse.
+        // Above 640px both stay flat: no button, nothing hidden, all items visible.
         (function () {
-            var toggle = document.getElementById('jobsToggle');
-            var panel = document.getElementById('jobsPanel');
-            if (!toggle || !panel) return;
-            toggle.addEventListener('click', function () {
-                var isOpen = toggle.getAttribute('aria-expanded') === 'true';
-                toggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-                panel.hidden = isOpen;
-            });
+            var mq = window.matchMedia('(min-width: 641px)');
+
+            var jobsToggle = document.getElementById('jobsToggle');
+            var jobsHeading = document.getElementById('jobsHeading');
+            var jobsPanel = document.getElementById('jobsPanel');
+            var jobsOpen = false;
+
+            var credButton = document.getElementById('credentialsMore');
+            var credList = document.getElementById('degreesList');
+            var credExtras = credList ? Array.prototype.slice.call(credList.querySelectorAll('.cred-extra')) : [];
+            var credOpen = false;
+
+            function syncJobs() {
+                if (!jobsToggle || !jobsHeading || !jobsPanel) return;
+                if (mq.matches) {
+                    jobsOpen = false;
+                    if (jobsToggle.parentNode) jobsToggle.parentNode.removeChild(jobsToggle);
+                    jobsHeading.hidden = false;
+                    jobsPanel.hidden = false;
+                } else {
+                    if (!jobsToggle.parentNode) jobsHeading.parentNode.insertBefore(jobsToggle, jobsHeading);
+                    jobsHeading.hidden = true;
+                    jobsToggle.setAttribute('aria-expanded', jobsOpen ? 'true' : 'false');
+                    jobsPanel.hidden = !jobsOpen;
+                }
+            }
+
+            function syncCreds() {
+                if (!credButton || !credList) return;
+                if (mq.matches) {
+                    credOpen = false;
+                    if (credButton.parentNode) credButton.parentNode.removeChild(credButton);
+                    credExtras.forEach(function (li) { li.hidden = false; });
+                } else {
+                    if (!credButton.parentNode) credList.parentNode.insertBefore(credButton, credList.nextSibling);
+                    credExtras.forEach(function (li) { li.hidden = !credOpen; });
+                    credButton.setAttribute('aria-expanded', credOpen ? 'true' : 'false');
+                }
+            }
+
+            if (jobsToggle) {
+                jobsToggle.addEventListener('click', function () {
+                    jobsOpen = !jobsOpen;
+                    jobsToggle.setAttribute('aria-expanded', jobsOpen ? 'true' : 'false');
+                    jobsPanel.hidden = !jobsOpen;
+                });
+            }
+
+            if (credButton) {
+                credButton.addEventListener('click', function () {
+                    credOpen = !credOpen;
+                    credButton.setAttribute('aria-expanded', credOpen ? 'true' : 'false');
+                    credExtras.forEach(function (li) { li.hidden = !credOpen; });
+                });
+            }
+
+            function sync() { syncJobs(); syncCreds(); }
+            if (mq.addEventListener) mq.addEventListener('change', sync);
+            else if (mq.addListener) mq.addListener(sync);
+            sync();
         })();
     </script>
 <script src="assistant.js?v=7" defer></script>
