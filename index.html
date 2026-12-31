@@ -884,6 +884,16 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Facebook page card -->
+                <div class="mt-6 bg-white border border-gray-200 rounded-2xl shadow-sm p-4 sm:p-5">
+                    <div class="flex flex-col sm:flex-row items-center gap-3">
+                        <a href="https://www.facebook.com/people/Logistics-HUB/61595274386365/" target="_blank" rel="noopener" data-facebook-page class="w-full sm:w-auto bg-navy hover:bg-navyLight text-white font-extrabold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-sm transition-all active:scale-95 flex items-center justify-center gap-2"><span>الانتقال إلى صفحة الفيسبوك</span></a>
+                        <a href="https://www.facebook.com/people/Logistics-HUB/61595274386365/" target="_blank" rel="noopener" data-facebook-page aria-label="صفحة Logistics HUB على فيسبوك" class="bg-navy hover:bg-navyLight text-white p-3 rounded-xl shadow-sm transition-all active:scale-95 flex items-center justify-center shrink-0">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.9h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1597,6 +1607,9 @@
                 a.addEventListener('click', function () { lhubEvent('deposit_instapay_open', { method: a.getAttribute('data-deposit-open') }); });
             });
             if (wa) wa.addEventListener('click', function () { lhubEvent('deposit_whatsapp_confirm', { booking_step: 'deposit_whatsapp' }); });
+            document.querySelectorAll('[data-facebook-page]').forEach(function (a) {
+                a.addEventListener('click', function () { lhubEvent('facebook_page_click', { link: 'facebook_page' }); });
+            });
         })();
 
         // 4. Booking Form Validation & WhatsApp Confirmation Modal
