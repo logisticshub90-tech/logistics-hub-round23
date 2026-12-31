@@ -90,8 +90,12 @@
             html { scroll-padding-top: 60px; }
         }
         /* Facebook card: text left, buttons right on desktop, text on top on phones */
+        .fb-logo-btn { width: 48px; height: 48px; }
+        .fb-logo-btn img { width: 36px; height: 36px; }
         @media (min-width: 640px) {
             .fb-card-row { flex-direction: row-reverse; }
+            .fb-logo-btn { width: 52px; height: 52px; }
+            .fb-logo-btn img { width: 40px; height: 40px; }
         }
         /* Smooth FAQ Accordion Transition */
         .accordion-content {
@@ -898,8 +902,8 @@
                         </div>
                         <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
                             <a href="https://www.facebook.com/people/Logistics-HUB/61595274386365/" target="_blank" rel="noopener" data-facebook-page class="w-full sm:w-auto bg-navy hover:bg-navyLight text-white font-extrabold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-sm transition-all active:scale-95 flex items-center justify-center gap-2"><span>الانتقال إلى صفحة الفيسبوك</span></a>
-                            <a href="https://www.facebook.com/people/Logistics-HUB/61595274386365/" target="_blank" rel="noopener" data-facebook-page aria-label="صفحة Logistics HUB على فيسبوك" class="bg-white border border-gray-200 hover:bg-gray-50 rounded-xl shadow-sm transition-all active:scale-95 flex items-center justify-center shrink-0" style="width:52px;height:52px">
-                                <img src="lh-logo.png" alt="" width="40" height="40">
+                            <a href="https://www.facebook.com/people/Logistics-HUB/61595274386365/" target="_blank" rel="noopener" data-facebook-page aria-label="صفحة Logistics HUB على فيسبوك" class="fb-logo-btn bg-white border border-gray-200 hover:bg-gray-50 rounded-xl shadow-sm transition-all active:scale-95 flex items-center justify-center shrink-0">
+                                <img src="lh-logo.png" alt="" width="36" height="36">
                             </a>
                         </div>
                     </div>
