@@ -159,6 +159,80 @@
         @media (max-width: 359px) {
             .contact-cta { font-size: 0.9375rem; }
         }
+        /* Jobs after the course: collapsible roles card sitting before the FAQ */
+        .jobs-section {
+            background: #ffffff;
+            border-top: 1px solid #e5e7eb;
+            padding: 3rem 0 1.5rem;
+        }
+        .jobs-inner {
+            max-width: 48rem;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .jobs-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 1rem;
+            box-shadow: 0 1px 2px rgba(11, 37, 69, 0.06), 0 8px 20px -14px rgba(11, 37, 69, 0.25);
+            overflow: hidden;
+        }
+        .jobs-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: #ffffff;
+            border: 0;
+            font-family: inherit;
+            font-size: 0.9375rem;
+            font-weight: 800;
+            line-height: 1.6;
+            color: #0b2545;
+            text-align: right;
+            cursor: pointer;
+        }
+        .jobs-toggle:hover { background: #f9fafb; }
+        .jobs-toggle:focus-visible { outline: 2px solid #0b2545; outline-offset: -2px; }
+        .jobs-chevron { font-size: 0.875rem; color: #fbc02d; transition: transform 0.3s ease; }
+        .jobs-toggle[aria-expanded="true"] .jobs-chevron { transform: rotate(180deg); }
+        .jobs-panel { border-top: 1px solid #e5e7eb; }
+        .jobs-panel[hidden] { display: none; }
+        .jobs-panel:not([hidden]) { animation: jobsReveal 0.25s ease-out; }
+        @keyframes jobsReveal { from { opacity: 0; } to { opacity: 1; } }
+        .jobs-list { list-style: none; margin: 0; padding: 0; }
+        .jobs-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.875rem;
+            padding: 0.875rem 1.25rem;
+        }
+        .jobs-row + .jobs-row { border-top: 1px solid #eef2f6; }
+        .jobs-role { display: block; min-width: 0; text-align: right; }
+        .jobs-role-ar { display: block; font-size: 0.9375rem; font-weight: 800; line-height: 1.5; color: #0b2545; }
+        .jobs-role-en { display: block; margin-top: 0.125rem; font-size: 0.75rem; font-weight: 600; line-height: 1.4; color: #64748b; }
+        .jobs-band { flex: none; white-space: nowrap; font-size: 0.8125rem; font-weight: 900; color: #fbc02d; }
+        .jobs-note {
+            margin: 0;
+            padding: 0.75rem 1.25rem 1rem;
+            border-top: 1px solid #eef2f6;
+            font-size: 0.6875rem;
+            line-height: 1.7;
+            color: #6b7280;
+        }
+        @media (min-width: 640px) {
+            .jobs-section { padding: 3.5rem 0 2rem; }
+            .jobs-inner { padding: 0 1.5rem; }
+            .jobs-toggle { padding: 1.125rem 1.5rem; font-size: 1rem; }
+            .jobs-row { padding: 1rem 1.5rem; gap: 1.25rem; }
+            .jobs-role-ar { font-size: 1rem; }
+            .jobs-role-en { font-size: 0.8125rem; }
+            .jobs-band { font-size: 0.9375rem; }
+            .jobs-note { padding: 0.875rem 1.5rem 1.125rem; font-size: 0.75rem; }
+        }
     </style>
 
     <script type="application/ld+json">
@@ -1160,6 +1234,79 @@
         </div>
     </section>
 
+    <!-- Jobs after the course: collapsible list of roles, sitting directly before the FAQ -->
+    <section id="jobs" class="jobs-section">
+        <div class="jobs-inner">
+            <div class="jobs-card">
+                <button type="button" id="jobsToggle" class="jobs-toggle" aria-expanded="false" aria-controls="jobsPanel">
+                    <span>هتشتغل إيه بعد الكورس؟</span>
+                    <i class="fa-solid fa-chevron-down jobs-chevron" aria-hidden="true"></i>
+                </button>
+                <div id="jobsPanel" class="jobs-panel" hidden>
+                    <ul class="jobs-list">
+                        <li class="jobs-row">
+                            <span class="jobs-role">
+                                <span class="jobs-role-ar">مسؤول خدمة عملاء ومستندات في خط ملاحي</span>
+                                <span class="jobs-role-en" dir="ltr">Documentation &amp; Customer Service Executive</span>
+                            </span>
+                            <span class="jobs-band"><bdo dir="ltr">٩٬٠٠٠–١٢٬٠٠٠</bdo> جنيه</span>
+                        </li>
+                        <li class="jobs-row">
+                            <span class="jobs-role">
+                                <span class="jobs-role-ar">منسق عمليات شحن</span>
+                                <span class="jobs-role-en" dir="ltr">Freight Operations Coordinator</span>
+                            </span>
+                            <span class="jobs-band"><bdo dir="ltr">٩٬٠٠٠–١٢٬٠٠٠</bdo> جنيه</span>
+                        </li>
+                        <li class="jobs-row">
+                            <span class="jobs-role">
+                                <span class="jobs-role-ar">أخصائي تخليص جمركي</span>
+                                <span class="jobs-role-en" dir="ltr">Customs Clearance Specialist</span>
+                            </span>
+                            <span class="jobs-band"><bdo dir="ltr">٩٬٠٠٠–١٢٬٠٠٠</bdo> جنيه</span>
+                        </li>
+                        <li class="jobs-row">
+                            <span class="jobs-role">
+                                <span class="jobs-role-ar">أخصائي استيراد وتصدير</span>
+                                <span class="jobs-role-en" dir="ltr">Import &amp; Export Specialist</span>
+                            </span>
+                            <span class="jobs-band"><bdo dir="ltr">٩٬٠٠٠–١٢٬٠٠٠</bdo> جنيه</span>
+                        </li>
+                        <li class="jobs-row">
+                            <span class="jobs-role">
+                                <span class="jobs-role-ar">منسق تصدير</span>
+                                <span class="jobs-role-en" dir="ltr">Export Coordinator</span>
+                            </span>
+                            <span class="jobs-band"><bdo dir="ltr">٩٬٠٠٠–١٢٬٠٠٠</bdo> جنيه</span>
+                        </li>
+                        <li class="jobs-row">
+                            <span class="jobs-role">
+                                <span class="jobs-role-ar">أخصائي لوجستي</span>
+                                <span class="jobs-role-en" dir="ltr">Logistics Specialist</span>
+                            </span>
+                            <span class="jobs-band"><bdo dir="ltr">٩٬٠٠٠–١٢٬٠٠٠</bdo> جنيه</span>
+                        </li>
+                        <li class="jobs-row">
+                            <span class="jobs-role">
+                                <span class="jobs-role-ar">تنفيذي مبيعات شحن وتخليص</span>
+                                <span class="jobs-role-en" dir="ltr">Logistics Sales Executive</span>
+                            </span>
+                            <span class="jobs-band"><bdo dir="ltr">٩٬٠٠٠–١٢٬٠٠٠</bdo> جنيه</span>
+                        </li>
+                        <li class="jobs-row">
+                            <span class="jobs-role">
+                                <span class="jobs-role-ar">مندوب عمليات موانئ</span>
+                                <span class="jobs-role-en" dir="ltr">Port Operations Officer</span>
+                            </span>
+                            <span class="jobs-band"><bdo dir="ltr">٩٬٠٠٠–١٢٬٠٠٠</bdo> جنيه</span>
+                        </li>
+                    </ul>
+                    <p class="jobs-note">الأرقام من إعلانات وظايف منشورة في ٢٠٢٦، والمبلغ بيختلف حسب الشركة والخبرة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 7. FAQ Accordion Section -->
     <section id="faq" class="py-16 sm:py-20 bg-white border-t border-gray-200">
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
@@ -1703,6 +1850,19 @@
                 confirmationModal.classList.remove('flex');
             }
         });
+    </script>
+    <script>
+        // Jobs card: expand the roles list in the normal page flow
+        (function () {
+            var toggle = document.getElementById('jobsToggle');
+            var panel = document.getElementById('jobsPanel');
+            if (!toggle || !panel) return;
+            toggle.addEventListener('click', function () {
+                var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+                toggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+                panel.hidden = isOpen;
+            });
+        })();
     </script>
 <script src="assistant.js?v=7" defer></script>
 </body>
