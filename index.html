@@ -115,6 +115,42 @@
             animation: softPulse 2.2s infinite ease-in-out;
         }
             #reviewDialog::backdrop { background: rgba(7, 25, 47, 0.8); }
+        /* Contact buttons above the FAQ heading: big, clearly spaced, stacked on phones */
+        .contact-cta-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .contact-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            max-width: 24rem;
+            padding: 1rem 1.25rem;
+            border-radius: 1rem;
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 10px 20px -8px rgba(11, 37, 69, 0.35);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+        .contact-cta:hover { opacity: 0.95; transform: translateY(-1px); }
+        .contact-cta i { font-size: 1.25rem; }
+        .contact-cta--instructor { background: #0b2545; color: #fbc02d; }
+        .contact-cta--booking { background: #25d366; color: #ffffff; }
+        @media (min-width: 640px) {
+            .contact-cta-row { flex-direction: row; flex-wrap: wrap; gap: 2rem; margin-bottom: 2.5rem; }
+            .contact-cta { width: auto; max-width: none; padding: 1.125rem 2rem; font-size: 1.1875rem; gap: 0.75rem; }
+        }
+        @media (max-width: 359px) {
+            .contact-cta { font-size: 0.9375rem; }
+        }
     </style>
 
     <script type="application/ld+json">
@@ -852,27 +888,6 @@
         </div>
     </section>
 
-    <div class="flex flex-wrap gap-3 mt-6">
-            <a
-              href="https://wa.me/201551783209?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AF.%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%B3%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%A8%D8%A7%D8%B4%D8%B1%D8%A9%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%83%D9%88%D8%B1%D8%B3%20Round%2023."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-xl bg-[#0b2545] px-5 py-3 text-sm font-extrabold text-[#fbc02d] hover:opacity-95 transition"
-            >
-              <i class="fa-solid fa-user-tie"></i>
-              <span>تواصل مع المحاضر</span>
-            </a>
-
-            <a
-              href="https://wa.me/201061552522?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20%D9%88%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D9%81%D9%8A%20Logistics%20HUB%20Academy%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20لـ%20Round%2023."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-extrabold text-white hover:opacity-95 transition"
-            >
-              <i class="fa-brands fa-whatsapp text-lg"></i>
-              <span>تواصل مع فريق الحجز وخدمة العملاء</span>
-            </a>
-          </div>
         </div>
       </div>
     </div>
@@ -1138,8 +1153,31 @@
     <!-- 7. FAQ Accordion Section -->
     <section id="faq" class="py-16 sm:py-20 bg-white border-t border-gray-200">
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <!-- Contact buttons: centred pair sitting above this section's heading -->
+            <div class="contact-cta-row">
+                <a
+                  href="https://wa.me/201551783209?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AF.%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%B3%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%A8%D8%A7%D8%B4%D8%B1%D8%A9%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%83%D9%88%D8%B1%D8%B3%20Round%2023."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-cta contact-cta--instructor"
+                  aria-label="تواصل مع المحاضر على واتساب"
+                >
+                  <i class="fa-solid fa-user-tie"></i>
+                  <span>تواصل مع المحاضر</span>
+                </a>
+                <a
+                  href="https://wa.me/201061552522?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20%D9%88%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D9%81%D9%8A%20Logistics%20HUB%20Academy%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20لـ%20Round%2023."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-cta contact-cta--booking"
+                  aria-label="تواصل مع فريق الحجز وخدمة العملاء على واتساب"
+                >
+                  <i class="fa-brands fa-whatsapp"></i>
+                  <span>تواصل مع فريق الحجز وخدمة العملاء</span>
+                </a>
+            </div>
             <div class="text-center mb-10">
-                <h2 class="text-2xl sm:text-4xl font-black text-navy mb-2">أسئلة قبل الطلب</h2>
+                <h2 class="text-2xl sm:text-4xl font-black text-navy mb-2">أسئلة قبل الحجز</h2>
                 <p class="text-gray-600 text-sm sm:text-base">إجابات سريعة لأهم الاستفسارات</p>
             </div>
 
