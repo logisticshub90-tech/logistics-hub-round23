@@ -2205,6 +2205,19 @@
                 has_notes: notes ? 'yes' : 'no'
             });
 
+            // Save the lead first, so closing the modal or a blocked WhatsApp never loses it.
+            try {
+                lhubSaveBooking({
+                    name: fullName,
+                    phone: phone,
+                    mode: attendanceMode,
+                    experience: experience,
+                    governorate: governorate,
+                    notes: notes,
+                    source: 'round23-booking',
+                    ua: (navigator.userAgent || '').substring(0, 280)
+                });
+            } catch (err) {}
             modalSummary.innerHTML = `
                 <div><span class="font-bold">الاسم:</span> ${fullName}</div>
                 <div><span class="font-bold">الموبايل:</span> <span dir="ltr">${phone}</span></div>
@@ -2551,6 +2564,126 @@
                 showError('مش قادرين نوصل للسيرفر دلوقتي. جرّب تاني بعد شوية، أو ابعتلنا على <a href="' + WA + '" target="_blank" rel="noopener">واتساب</a> وهنبعتلك الملف.');
                 busy(false);
             });
+        });
+    })();
+</script>
+<script>
+    /* Booking leads: written to the Sheet before the WhatsApp modal opens.
+       Queued in localStorage and retried, so a closed tab or a failed
+       request never loses a lead. */
+    (function () {
+        var ENDPOINT = 'https://script.google.com/macros/s/AKfycby6Oo-Wepjx-8ZOQuvfJCVthsIKupg072aMPCFrngvcYLBrNgLL_hHIIAWXZuMaOPOb/exec';
+        var STORE = 'lhg_bookings_v1';
+        var MAXQ = 20;
+
+        function readQ() {
+            try {
+                var q = JSON.parse(localStorage.getItem(STORE) || '[]');
+                return Array.isArray(q) ? q : [];
+            } catch (e) { return []; }
+        }
+
+        function writeQ(q) {
+            try { localStorage.setItem(STORE, JSON.stringify(q.slice(-MAXQ))); } catch (e) {}
+        }
+
+        function newId() {
+            try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g, '').substring(0, 22); } catch (e) {}
+            return String(Date.now()) + Math.floor(Math.random() * 1e6);
+        }
+
+        function postJson(payload) {
+            return new Promise(function (resolve, reject) {
+                var timer = setTimeout(function () { reject(new Error('timeout')); }, 12000);
+                fetch(ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload),
+                    redirect: 'follow',
+                    keepalive: true
+                }).then(function (r) {
+                    if (!r.ok) throw new Error('http ' + r.status);
+                    return r.json();
+                }).then(function (d) {
+                    clearTimeout(timer);
+                    if (!d || !d.ok) throw new Error('rejected');
+                    resolve(d);
+                }).catch(function (e) {
+                    clearTimeout(timer);
+                    reject(e);
+                });
+            });
+        }
+
+        function getJsonp(payload) {
+            return new Promise(function (resolve, reject) {
+                var cb = 'lhgBookCb' + Date.now() + Math.floor(Math.random() * 1000);
+                var s = document.createElement('script');
+                var done = false;
+                var timer = setTimeout(function () { finish(new Error('timeout')); }, 12000);
+                function finish(err, data) {
+                    if (done) return;
+                    done = true;
+                    clearTimeout(timer);
+                    try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+                    if (s.parentNode) s.parentNode.removeChild(s);
+                    if (err) reject(err); else resolve(data);
+                }
+                window[cb] = function (data) { finish(null, data); };
+                var qs = Object.keys(payload).map(function (k) {
+                    return encodeURIComponent(k) + '=' + encodeURIComponent(payload[k]);
+                }).join('&');
+                s.src = ENDPOINT + '?' + qs + '&callback=' + cb;
+                s.onerror = function () { finish(new Error('network')); };
+                document.head.appendChild(s);
+            });
+        }
+
+        function send(payload) {
+            return postJson(payload).catch(function () { return getJsonp(payload); });
+        }
+
+        var flushing = false;
+
+        function flush() {
+            if (flushing) return;
+            var q = readQ();
+            if (!q.length) return;
+            flushing = true;
+            send(q[0]).then(function () {
+                var cur = readQ();
+                cur.shift();
+                writeQ(cur);
+                flushing = false;
+                if (cur.length) flush();
+            }).catch(function () {
+                flushing = false;
+            });
+        }
+
+        window.lhubSaveBooking = function (lead) {
+            var payload = {
+                action: 'booking',
+                id: lead.id || newId(),
+                name: lead.name || '',
+                phone: lead.phone || '',
+                mode: lead.mode || '',
+                experience: lead.experience || '',
+                governorate: lead.governorate || '',
+                notes: lead.notes || '',
+                source: lead.source || 'round23-booking',
+                ua: (lead.ua || '').substring(0, 280)
+            };
+            var q = readQ();
+            q.push(payload);
+            writeQ(q);
+            flush();
+            return payload.id;
+        };
+
+        window.addEventListener('load', function () { setTimeout(flush, 1200); });
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'hidden') flush();
         });
     })();
 </script>
